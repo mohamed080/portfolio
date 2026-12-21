@@ -8,7 +8,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Send, CheckCircle2, Mail, MapPin, Zap } from "lucide-react";
-import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -114,6 +114,7 @@ export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [sendError, setSendError] = useState(false);
 
   const { register, handleSubmit, formState: { errors }, reset } = useForm<FormData>({
     resolver: zodResolver(schema),
@@ -151,20 +152,22 @@ export default function Contact() {
 
   const onSubmit = async (_data: FormData) => {
     setSubmitting(true);
-    try{
+    setSendError(false);
+    try {
       const response = await fetch("/api/contact", {
         method: "POST",
-        headers: {          "Content-Type": "application/json"        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(_data),
       });
-      if(response.ok){
+      if (response.ok) {
         setSubmitted(true);
         reset();
       } else {
-        alert("Something went wrong. Please try again.")
+        setSendError(true);
       }
-    }catch(err){
-      console.log(err);
+    } catch (err) {
+      console.error(err);
+      setSendError(true);
     } finally {
       setSubmitting(false);
     }
@@ -173,7 +176,6 @@ export default function Contact() {
   const socials = [
     { icon: FaGithub, href: "https://github.com/mohamed080", label: t("social.github") },
     { icon: FaLinkedin, href: "https://www.linkedin.com/in/mohamedayman13", label: t("social.linkedin") },
-    { icon: FaTwitter, href: "https://x.com/Mohamed16193852", label: t("social.twitter") },
   ];
 
   return (
@@ -361,6 +363,11 @@ export default function Contact() {
                     </>
                   )}
                 </button>
+                {sendError && (
+                  <p role="alert" className="text-sm text-center" style={{ color: "rgb(239,68,68)" }}>
+                    {t("form.error")}
+                  </p>
+                )}
               </form>
             )}
           </div>

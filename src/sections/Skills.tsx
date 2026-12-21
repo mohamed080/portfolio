@@ -51,8 +51,7 @@ import { FaCss3Alt } from "react-icons/fa";
 import { TbApi } from "react-icons/tb";
 import { SkillCard } from "./skills/SkillCard";
 import { SkillCategoryTabs } from "./skills/SkillCategoryTabs";
-import { SkillStats } from "./skills/SkillStats";
-import type { CategoryKey, FilterCategory, SkillMeta } from "./skills/types";
+import type { FilterCategory, SkillMeta } from "./skills/types";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -334,17 +333,6 @@ export default function Skills() {
           scrollTrigger: { trigger: ".skills-tabs", start: "top 85%" },
         }
       );
-      gsap.fromTo(
-        ".skills-stats",
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".skills-stats", start: "top 90%" },
-        }
-      );
     }, sectionRef);
     return () => ctx.revert();
   }, []);
@@ -415,8 +403,6 @@ export default function Skills() {
             ))}
           </AnimatePresence>
         </motion.div>
-
-        <SkillStats skills={SKILLS_DATA} />
       </div>
     </section>
   );

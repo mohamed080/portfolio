@@ -10,9 +10,9 @@
   },
   "hero": {
     "greeting": "مرحباً، أنا",
-    "name": "محمد ايمن",
+    "name": "محمد أيمن",
     "roles": [
-      "مطور Full-Stack",
+      "مطور Full-Stack (بتركيز على الواجهات الأمامية)",
       "مطور React.js و Next.js",
       "مطور Node.js و Express.js"
     ],
@@ -26,27 +26,24 @@
   "about": {
     "badge": "عنّي",
     "title": "تحويل المشكلات\nالمعقدة إلى حلول\nأنيقة.",
-    "bio1": "أنا مطور Full-Stack بخبرة تزيد عن 1.5 سنة في بناء تطبيقات ويب متكاملة — من واجهات أمامية متجاوبة ومصقولة، إلى واجهات REST API وأنظمة Backend قابلة للتوسع. شغفي يكمن في تقديم تجارب مستخدم سلسة مدعومة بكود نظيف وقابل للصيانة.",
-    "bio2": "عندما لا أكون منشغلاً بشحن المميزات الجديدة، ستجدني أستكشف تقنيات حديثة في مختلف طبقات المنظومة — سواء كان ذلك نمط React جديد، أو تحسين أداء Node.js، أو التعمق في قواعد البيانات وأدوات DevOps لجعل الأنظمة أسرع وأكثر موثوقية.",
+    "bio1": "أنا مطور Full-Stack بخبرة تقارب سنتين، أغلبها في الواجهات الأمامية باستخدام React و Next.js، ومتزايدة في الواجهة الخلفية باستخدام Node.js و Express و MongoDB. عملت في شركتين في مصر، وبنيت منتجات ثنائية اللغة (عربي/إنجليزي) لعملاء، منها Lurina، متجر إلكتروني للسوق السعودي بنيته بمفردي بالكامل من البداية للنهاية.",
+    "bio2": "أهتم بكتابة كود نظيف وسهل الصيانة، وصفحات سريعة، وواجهات تعمل بنفس الجودة بالعربية (RTL) والإنجليزية.",
     "stats": {
-      "projects": {
-        "value": "+15",
-        "label": "مشروع مُسلَّم"
-      },
       "years": {
-        "value": "+1.5",
-        "label": "سنوات خبرة"
+        "value": "2",
+        "label": "سنوات خبرة (تقريبًا)"
       },
-      "clients": {
-        "value": "+10",
-        "label": "عميل راضٍ"
+      "companies": {
+        "value": "2",
+        "label": "شركات"
       },
-      "commits": {
-        "value": "+500",
-        "label": "Git Commit"
+      "projects": {
+        "label": "مشاريع معروضة بالأسفل"
       }
     },
-    "image_alt": "محمد ايمن — مطور Full-Stack"
+    "image_alt": "محمد أيمن — مطور Full-Stack (بتركيز على الواجهات الأمامية)",
+    "badge_available": "متاح لدوام كامل وعمل حر",
+    "badge_experience": "خبرة تقارب سنتين"
   },
   "projects": {
     "badge": "أبرز الأعمال",
@@ -54,8 +51,6 @@
     "subtitle": "مجموعة مختارة من أعمالي التي أفخر بها — من الفكرة إلى النشر.",
     "view_live": "عرض مباشر",
     "view_code": "الكود المصدري",
-    "read_more": "اقرأ المزيد",
-    "show_less": "عرض أقل",
     "filter_all": "الكل",
     "filter_frontend": "واجهة أمامية",
     "filter_fullstack": "Full-Stack",
@@ -63,19 +58,57 @@
     "items": [
       {
         "id": "1",
+        "title": "Lurina - متجر إلكتروني للسوق السعودي",
+        "image": "",
+        "description": "متجر إلكتروني ثنائي اللغة (عربي/إنجليزي) للسوق السعودي، بنيته لعميل. واجهة متجر ولوحة تحكم بـ Next.js فوق REST API بـ Node.js و Express و MongoDB، مع مصادقة JWT وتسجيل الدخول عبر Google، والدفع عبر N-Genius أو عند الاستلام، ومناطق توصيل ومواعيد تسليم وتعيين السائقين.",
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "React Query",
+          "Tailwind CSS",
+          "next-intl",
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "Mongoose",
+          "JWT",
+          "N-Genius",
+          "Cloudinary",
+          "Resend"
+        ],
+        "category": "Full-Stack",
+        "role": "Full-Stack · بنيته بمفردي لعميل",
+        "period": "أكتوبر – ديسمبر 2026",
+        "liveUrl": "https://lurina.sa",
+        "repoUrl": ""
+      },
+      {
+        "id": "2",
         "title": "Taleora",
         "image": "/images/taleora.png",
-        "description": "منصة تجارة إلكترونية متطورة ثنائية اللغة (عربي/إنجليزي) لقصص الأطفال. تتميز بواجهة مستخدم تدعم الاتجاه من اليمين لليسام (RTL)، وربط آمن مع Stripe، ولوحة تحكم إدارية شاملة لإدارة المخزون والسجلات.",
-        "tags": ["Next.js", "TypeScript", "Tailwind CSS v4", "Zustand"],
-        "category": "واجهة أمامية",
+        "description": "متجر ثنائي اللغة (عربي/إنجليزي) لكتب الأطفال بدعم كامل للاتجاه من اليمين لليسار (RTL) ولوحة تحكم إدارية. بنيت نظام التحقق من الدفع: يحلل Google Gemini إيصالات الدفع المرفوعة، ويوافق المدير أو يرفض عبر بوت Telegram، ويحافظ Upstash Redis على تزامن حالة الدفع.",
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "Tailwind CSS v4",
+          "Zustand",
+          "shadcn/ui",
+          "Zod",
+          "Google Gemini",
+          "Telegram Bot API",
+          "Upstash Redis"
+        ],
+        "category": "Full-Stack",
+        "role": "واجهة أمامية + Backend للتحقق من الدفع",
+        "period": "مارس – أبريل 2026",
         "liveUrl": "https://taleora-mu.vercel.app/en",
         "repoUrl": "private"
       },
       {
-        "id": "2",
+        "id": "3",
         "title": "Rento - منصة تأجير وبيع السيارات",
         "image": "/images/rento.webp",
-        "description": "منصة متكاملة لتأجير وبيع السيارات تم تطويرها ضمن مشروع جماعي في NTI، تربط بين العملاء والتجار والمديرين. كنت مسؤولًا عن تطوير الواجهة الأمامية، بما في ذلك سير العمل حسب الصلاحيات، والمسارات المحمية، وإدارة الحجوزات والمشتريات، ولوحات التحكم، ودعم اللغتين العربية والإنجليزية مع RTL/LTR.",
+        "description": "منصة لتأجير وبيع السيارات تربط العملاء والتجار والمديرين. بنيت الواجهة الأمامية: سير العمل حسب الصلاحيات، والمسارات المحمية، وإدارة الحجوزات والمشتريات، ولوحات التحكم، ودعم العربية والإنجليزية (RTL/LTR).",
         "tags": [
           "Next.js",
           "React",
@@ -87,15 +120,16 @@
           "Zod",
           "next-intl"
         ],
-        "category": "Full Stack",
+        "category": "Full-Stack",
+        "role": "واجهة أمامية · مشروع تخرج جماعي في NTI",
         "liveUrl": "https://rento-frontend-rho.vercel.app/en",
         "repoUrl": "https://github.com/Cars-Rental/CarRental1"
       },
       {
-        "id": "3",
-        "title": "TKH University - منصة الجامعة المدعومة بنظام CMS",
+        "id": "4",
+        "title": "TKH University - صفحة جامعية مدعومة بنظام CMS",
         "image": "/images/tkh-university.webp",
-        "description": "منصة جامعية متكاملة مدعومة بالكامل بنظام Payload CMS، تتيح إدارة جميع أقسام الموقع ومحتواه من خلال لوحة تحكم دون الحاجة إلى تعديل الكود. تم تطويرها باستخدام Next.js 16 وReact Server Components مع دعم ISR وإعادة التحقق عند تحديث المحتوى، وإدارة الوسائط، وتحسين SEO.",
+        "description": "صفحة جامعية تُدار بالكامل من Payload CMS: كل الأقسام قابلة للتعديل من لوحة التحكم، مع ISR وإعادة التحقق عند الطلب، وبيانات SEO ديناميكية وإدارة الوسائط.",
         "tags": [
           "Next.js",
           "React",
@@ -107,15 +141,15 @@
           "React Hook Form",
           "Zod"
         ],
-        "category": "Full Stack",
+        "category": "Full-Stack",
         "liveUrl": "https://tkh-university-landing.vercel.app/",
         "repoUrl": "https://github.com/mohamed080/tkh-university-landing"
       },
       {
-        "id": "4",
+        "id": "5",
         "title": "شارك - منصة بطاقات العمل الرقمية (SaaS)",
         "image": "/images/sharek.png",
-        "description": "منصة (SaaS) لإنشاء وإدارة ومشاركة بطاقات العمل الرقمية الذكية مع ميزات لوحة تحكم للشركات.",
+        "description": "منصة SaaS لإنشاء وإدارة ومشاركة بطاقات العمل الرقمية، مع لوحة تحكم للشركات.",
         "tags": [
           "React 19",
           "Tailwind CSS v4",
@@ -123,17 +157,19 @@
           "Socket.io",
           "react-colorful",
           "react-phone-input-2",
-          "swiper"
+          "Swiper"
         ],
         "category": "واجهة أمامية",
+        "role": "واجهة أمامية · مع صديق (قسّمنا العمل)",
+        "period": "سبتمبر – ديسمبر 2025",
         "liveUrl": "https://sharke1.netlify.app",
         "repoUrl": "private"
       },
       {
-        "id": "5",
-        "title": "DentalSaaS - نظام إدارة عيادات الأسنان",
+        "id": "6",
+        "title": "لوحة إدارة عيادات الأسنان",
         "image": "/images/dentalSaaS.png",
-        "description": "منصة SaaS متكاملة لعيادات الأسنان تقدم حلاً شاملاً للإدارة. تتميز بمخطط تفاعلي للأسنان، وجدولة ذكية للمواعيد، ومتابعة آلية للمرضى عبر واتساب والرسائل القصيرة، وتتبع مالي شامل.",
+        "description": "لوحة تحكم لعيادات الأسنان: مخطط تفاعلي للأسنان، وجدولة المواعيد، ومتابعة المرضى عبر واتساب والرسائل القصيرة، وتتبع مالي.",
         "tags": [
           "React 18",
           "MUI",
@@ -144,14 +180,16 @@
           "React Router"
         ],
         "category": "واجهة أمامية",
-        "liveUrl": "https://hospital-mangment-ar.vercel.app/login",
+        "role": "واجهة أمامية · في شركة CodeBox",
+        "period": "2024 – 2025",
+        "liveUrl": "https://hospital-sys-ar.netlify.app",
         "repoUrl": "private"
       },
       {
-        "id": "6",
+        "id": "7",
         "title": "EduPlatform - منصة التحضير لاختبارات SAT و ACT",
         "image": "/images/edu.png",
-        "description": "منصة تعليمية شاملة للتحضير للاختبارات المعيارية (SAT, EST & ACT). تتميز باختبارات تدريبية مؤقتة مع تكامل آلة حاسبة Desmos، ومسابقات تفاعلية مع مواجهات مباشرة، وتحليلات تفصيلية للدرجات، ودورات تعليمية بالفيديو، ولوحة تحكم إدارية كاملة لإدارة المحتوى والاشتراكات والوسائط.",
+        "description": "منصة للتحضير لاختبارات SAT و EST و ACT: اختبارات تدريبية مؤقتة مع آلة Desmos الحاسبة، ومسابقات مباشرة بين طالبين، وتحليلات للدرجات، ودورات بالفيديو، ولوحة تحكم إدارية.",
         "tags": [
           "React 19",
           "React Router",
@@ -163,14 +201,14 @@
           "jsPDF"
         ],
         "category": "واجهة أمامية",
-        "liveUrl": "https://educational-platform.netlify.app",
+        "liveUrl": "https://educational-platform-zeta-opal.vercel.app/",
         "repoUrl": "https://github.com/mohamed080/educational-platform"
       },
       {
-        "id": "7",
+        "id": "8",
         "title": "FundX - منصة التمويل الجماعي والاستثمار",
         "image": "/images/fundx.png",
-        "description": "منصة شاملة للتمويل الجماعي تربط المستثمرين بالشركات الناشئة الواعدة. تتميز بمحافظ استثمارية تفاعلية، تفاوض على الحصص في الوقت الفعلي، استكشاف مخصص للمشاريع بناءً على تفضيلات المستخدم، وتقارير مالية قابلة للتحميل.",
+        "description": "منصة تمويل جماعي بالحصص تربط المستثمرين بالشركات الناشئة: محافظ استثمارية، وتفاوض على الحصص، واقتراح مشاريع حسب اهتمامات المستخدم، وتقارير مالية قابلة للتحميل.",
         "tags": [
           "React 19",
           "React Router",
@@ -180,14 +218,15 @@
           "jsPDF"
         ],
         "category": "واجهة أمامية",
-        "liveUrl": "https://graduation-projec.netlify.app/",
+        "period": "2024 – 2025",
+        "liveUrl": "https://graduation-project-sigma-nine.vercel.app/",
         "repoUrl": "https://github.com/mohamed080/graduation-project"
       },
       {
-        "id": "8",
+        "id": "9",
         "title": "مسفر العاطفي - موقع مكتب محاماة",
         "image": "/images/masfer.png",
-        "description": "موقع إلكتروني احترافي متعدد الصفحات باللغة العربية (RTL) لمكتب محاماة رائد في الرياض. يتميز ببطل سينمائي مع خلفية فيديو، وحركات تمرير سلسة (AOS)، وعرض تفاعلي للخدمات، وكاروسيل مدونة بتقنية Swiper، وقسم تعريفي بالمؤسس، ونظام تواصل كامل مع حجز الاستشارات.",
+        "description": "موقع عربي (RTL) متعدد الصفحات لمكتب محاماة في الرياض: واجهة رئيسية بخلفية فيديو، وحركات عند التمرير، وعرض للخدمات، وعارض شرائح للمدونة، ونموذج لحجز الاستشارات.",
         "tags": [
           "HTML5",
           "CSS3",
@@ -197,14 +236,14 @@
           "AOS"
         ],
         "category": "واجهة أمامية",
-        "liveUrl": "https://masfer.netlify.app/",
+        "liveUrl": "https://masfer.vercel.app/",
         "repoUrl": "private"
       },
       {
-        "id": "9",
+        "id": "10",
         "title": "Task Management App - تطبيق إدارة المهام",
         "image": "/images/task-management.png",
-        "description": "تطبيق إدارة مهام متكامل (MERN) بمصادقة آمنة، وعزل المهام لكل مستخدم، وعمليات CRUD، وبحث وتصفية وتصفح، مع تحقق صارم من صحة البيانات. مبني بواجهة خلفية Express بلغة TypeScript وواجهة أمامية React متجاوبة.",
+        "description": "تطبيق إدارة مهام (MERN) بمصادقة JWT، وعزل مهام كل مستخدم، وعمليات CRUD، وبحث وتصفية وتقسيم للصفحات، مبني على API بـ Express و TypeScript مع التحقق من البيانات وواجهة React.",
         "tags": [
           "React",
           "TypeScript",
@@ -217,15 +256,15 @@
           "Zustand",
           "Tailwind CSS"
         ],
-        "category": "Full Stack",
+        "category": "Full-Stack",
         "liveUrl": "https://task-management-client-rosy.vercel.app",
         "repoUrl": "https://github.com/mohamed080/task-management"
       },
       {
-        "id": "10",
-        "title": "CourseHub API - واجهة منصة تعليمية",
+        "id": "11",
+        "title": "CourseHub API",
         "image": "",
-        "description": "REST API جاهزة للإنتاج لمنصة تعلم إلكتروني، تتضمن مصادقة متعددة الأدوار، وإدارة الدورات والتسجيلات، وتعليقات الدروس، والشهادات، والمراجعات، وقوائم الأمنيات، وسير المدرسين، والتحليلات، وخدمات الدفع والوسائط.",
+        "description": "REST API لمنصة تعليم إلكتروني: مصادقة JWT متعددة الأدوار مع Refresh Tokens، والدورات والتسجيلات والشهادات والمراجعات، والدفع عبر Paymob، والوسائط عبر Cloudinary، وتوثيق Swagger.",
         "tags": [
           "Node.js",
           "Express.js",
@@ -239,15 +278,18 @@
           "Railway"
         ],
         "category": "خلفية",
+        "role": "Backend",
+        "period": "يوليو 2026",
         "liveUrl": "",
         "repoUrl": "https://github.com/mohamed080/coursehub-api"
       }
-    ]
+    ],
+    "private_repo": "مستودع خاص"
   },
   "skills": {
     "badge": "المهارات التقنية",
-    "title": "تقنيات أعيش\nوأتنفس معها.",
-    "subtitle": "مجموعة أدوات مصقولة عبر سنوات من الهندسة الفعلية.",
+    "title": "تقنيات\nعملت بها.",
+    "subtitle": "تقنيات استخدمتها في مشاريع الشركات والعملاء ومشاريعي الشخصية.",
     "categories": {
       "all": "جميع التقنيات",
       "frontend": "الواجهة الأمامية",
@@ -255,47 +297,105 @@
       "database": "قواعد البيانات",
       "tools": "الأدوات و DevOps"
     },
-    "stats": {
-      "technologies": "تقنية أساسية",
-      "architecture": "هيكلية وبناء كود نظيف",
-      "production": "مستوى إنتاجي عالي"
-    },
     "items": {
       "frontend": [
-        { "name": "React / Next.js" },
-        { "name": "TypeScript" },
-        { "name": "JavaScript (ES6+)" },
-        { "name": "HTML5 / CSS3" },
-        { "name": "Tailwind CSS" },
-        { "name": "shadcn/ui" },
-        { "name": "Redux / Zustand" },
-        { "name": "React Query" },
-        { "name": "MUI / Bootstrap" },
-        { "name": "React Hook Form" },
-        { "name": "Axios" },
-        { "name": "Framer Motion" },
-        { "name": "GSAP" }
+        {
+          "name": "React / Next.js"
+        },
+        {
+          "name": "TypeScript"
+        },
+        {
+          "name": "JavaScript (ES6+)"
+        },
+        {
+          "name": "HTML5 / CSS3"
+        },
+        {
+          "name": "Tailwind CSS"
+        },
+        {
+          "name": "shadcn/ui"
+        },
+        {
+          "name": "Redux / Zustand"
+        },
+        {
+          "name": "React Query"
+        },
+        {
+          "name": "MUI / Bootstrap"
+        },
+        {
+          "name": "React Hook Form"
+        },
+        {
+          "name": "Axios"
+        },
+        {
+          "name": "Framer Motion"
+        },
+        {
+          "name": "GSAP"
+        }
       ],
       "backend": [
-        { "name": "Node.js" },
-        { "name": "Express.js" },
-        { "name": "RESTful APIs" },
-        { "name": "JWT Authentication" },
-        { "name": "Refresh Tokens" },
-        { "name": "Cookie Authentication" },
-        { "name": "Role-Based Authorization (RBAC)" },
-        { "name": "Express Validator" },
-        { "name": "Multer" },
-        { "name": "Nodemailer" },
-        { "name": "Zod Validation" }
+        {
+          "name": "Node.js"
+        },
+        {
+          "name": "Express.js"
+        },
+        {
+          "name": "RESTful APIs"
+        },
+        {
+          "name": "JWT Authentication"
+        },
+        {
+          "name": "Refresh Tokens"
+        },
+        {
+          "name": "Cookie Authentication"
+        },
+        {
+          "name": "Role-Based Authorization (RBAC)"
+        },
+        {
+          "name": "Express Validator"
+        },
+        {
+          "name": "Multer"
+        },
+        {
+          "name": "Nodemailer"
+        },
+        {
+          "name": "Zod Validation"
+        }
       ],
       "database": [
-        { "name": "MongoDB" },
-        { "name": "Mongoose" },
-        { "name": "PostgreSQL" },
-        { "name": "Prisma" }
+        {
+          "name": "MongoDB"
+        },
+        {
+          "name": "Mongoose"
+        },
+        {
+          "name": "PostgreSQL"
+        },
+        {
+          "name": "Prisma"
+        }
       ],
-      "tools": [{ "name": "Git & GitHub" }, { "name": "Postman / Swagger" }]
+      "tools": [
+        {
+          "name": "Git & GitHub"
+        },
+        {
+          "name": "Postman / Swagger"
+        }
+      ]
     }
   },
   "experience": {
@@ -304,24 +404,49 @@
     "items": [
       {
         "id": "1",
-        "role": "مطور واجهات أمامية (Frontend Developer)",
-        "company": "عمل حر (Freelance)",
-        "period": "2025 — الحاضر",
-        "location": "المنصورة، مصر (عن بعد)",
-        "description": "بناء وهندسة منصة تجارة إلكترونية ثنائية اللغة (إنجليزي/عربي RTL) لمتجر كتب وملصقات أطفال. تطوير واجهة مستخدم تعتمد على الرسوم المتحركة، ونظام دفع آمن، وملفات شخصية محمية للمستخدمين، بالإضافة إلى لوحة تحكم إدارية شاملة.",
+        "role": "مطور Full-Stack (عمل حر)",
+        "company": "Lurina",
+        "period": "8 أكتوبر — 20 ديسمبر 2026",
+        "location": "عن بُعد",
+        "description": "بنيت لعميل، بمفردي ومن البداية للنهاية، متجرًا إلكترونيًا ثنائي اللغة (عربي/إنجليزي، RTL/LTR) للسوق السعودي: واجهة متجر ولوحة تحكم بـ Next.js فوق REST API مبنية بـ Node.js و Express و MongoDB؛ مصادقة JWT مع تدوير Refresh Tokens، وتسجيل الدخول عبر Google، والتحقق من البريد، واستعادة كلمة المرور، وصلاحيات للموظفين والسائقين والمديرين؛ الدفع عبر N-Genius أو عند الاستلام مع Idempotency Keys و MongoDB Transactions؛ أداة لتصميم الباقات مع توليد الصور عبر مهام في الخلفية؛ مناطق توصيل ومواعيد تسليم وتعيين السائقين؛ و SEO تقني يشمل بيانات وصفية مترجمة و JSON-LD وخرائط موقع ديناميكية.",
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "React Query",
+          "Tailwind CSS",
+          "next-intl",
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "Mongoose",
+          "JWT",
+          "Google OAuth",
+          "N-Genius",
+          "Cloudinary",
+          "Resend"
+        ]
+      },
+      {
+        "id": "2",
+        "role": "مطور واجهات أمامية (عمل حر)",
+        "company": "Taleora",
+        "period": "7 مارس — 30 أبريل 2026",
+        "location": "عن بُعد",
+        "description": "بنيت متجرًا ثنائي اللغة (عربي/إنجليزي) لكتب وملصقات الأطفال بدعم كامل لـ RTL، مع لوحة تحكم لإدارة المخزون وسجل العمليات. وبنيت أيضًا نظام التحقق من الدفع: يرفع العميل إيصال الدفع، ويحلل Google Gemini صورة الإيصال، ويوافق المدير أو يرفض عبر بوت Telegram يعمل بالـ Webhooks، ويحافظ Upstash Redis على تزامن حالة الدفع.",
         "tags": [
           "Next.js 16",
           "React 19",
           "TypeScript",
           "Tailwind CSS v4",
           "Zustand",
-          "React-Hook-Form",
           "Zod",
-          "Framer Motion"
+          "Google Gemini",
+          "Telegram Bot API",
+          "Upstash Redis"
         ]
       },
       {
-        "id": "2",
+        "id": "3",
         "role": "مطور واجهات أمامية (Frontend Developer)",
         "company": "شركة Puiux",
         "period": "نوفمبر 2025 — ديسمبر 2025",
@@ -339,12 +464,27 @@
         ]
       },
       {
-        "id": "3",
+        "id": "4",
+        "role": "مطور واجهات أمامية (عمل حر)",
+        "company": "Sharek (شارك)",
+        "period": "9 سبتمبر — 18 ديسمبر 2025",
+        "location": "عن بُعد",
+        "description": "بنيت مع صديق الواجهة الأمامية بـ React لمنصة SaaS لإنشاء وإدارة ومشاركة بطاقات العمل الرقمية، وقسّمنا العمل بيننا. تتضمن لوحة تحكم للشركات.",
+        "tags": [
+          "React 19",
+          "Tailwind CSS v4",
+          "Axios",
+          "Socket.io",
+          "Swiper"
+        ]
+      },
+      {
+        "id": "5",
         "role": "مطور واجهات أمامية (Frontend Developer)",
         "company": "شركة Codebox",
         "period": "فبراير 2024 — مايو 2025",
         "location": "المنصورة، مصر",
-        "description": "بناء وصيانة أكثر من 30 مكون واجهة مستخدم (UI Components) قابلة لإعادة الاستخدام باستخدام Redux Toolkit. تحسين سرعة التطبيق من خلال تقنيات code splitting و lazy loading مع تقديم واجهات متجاوبة وبدقة بكسل مثالية.",
+        "description": "بناء وصيانة أكثر من 30 مكون واجهة مستخدم (UI Components) قابلة لإعادة الاستخدام باستخدام Redux Toolkit. تحسين سرعة التطبيق من خلال تقنيات code splitting و lazy loading مع تقديم واجهات متجاوبة وبدقة بكسل مثالية. من المشاريع التي عملت عليها: لوحة إدارة عيادات الأسنان.",
         "tags": [
           "React",
           "Redux Toolkit",
@@ -353,7 +493,24 @@
           "Performance Optimization"
         ]
       }
-    ]
+    ],
+    "education": {
+      "title": "التعليم",
+      "items": [
+        {
+          "id": "1",
+          "school": "جامعة المنصورة",
+          "degree": "بكالوريوس الحاسبات والمعلومات — هندسة البرمجيات",
+          "period": "أكتوبر 2021 — يوليو 2025"
+        },
+        {
+          "id": "2",
+          "school": "المعهد القومي للاتصالات (NTI)",
+          "degree": "مطور تطبيقات مفتوحة المصدر — برنامج تطوير ويب Full-Stack لمدة 420 ساعة",
+          "period": "أبريل 2026 — يونيو 2026"
+        }
+      ]
+    }
   },
   "contact": {
     "badge": "تواصل معي",
@@ -373,20 +530,16 @@
     "info": {
       "email": "mohayman080@gmail.com",
       "location": "القاهرة، مصر",
-      "availability": "متاح للعمل الحر"
+      "availability": "متاح لوظائف بدوام كامل ومشاريع عمل حر"
     },
     "social": {
       "github": "GitHub",
       "linkedin": "LinkedIn",
-      "twitter": "Twitter",
       "dribbble": "Dribbble"
     }
   },
   "footer": {
     "rights": "جميع الحقوق محفوظة.",
     "built_with": "مبني بـ Next.js و ❤️"
-  },
-  "loader": {
-    "loading": "جارٍ التحميل"
   }
 }

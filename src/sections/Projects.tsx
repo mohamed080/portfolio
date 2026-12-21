@@ -19,51 +19,39 @@ const PROJECT_GRADIENTS = [
   "linear-gradient(135deg, rgba(16,185,129,0.25), rgba(6,182,212,0.2))",
 ];
 
-const PROJECT_IDS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
+type ProjectItem = {
+  id: string;
+  title: string;
+  image?: string;
+  description: string;
+  tags: string[];
+  category: string;
+  role?: string;
+  period?: string;
+  liveUrl?: string;
+  repoUrl?: string;
+};
 
 type FilterKey = "all" | "frontend" | "fullstack" | "backend";
 
 function ProjectCard({
-  image,
-  title,
-  description,
-  tags,
-  category,
+  project,
   index,
   gradient,
   liveLabel,
   codeLabel,
-  readMoreLabel,
-  showLessLabel,
-  liveUrl,
-  repoUrl,
+  privateLabel,
 }: {
-  image?: string;
-  title: string;
-  description: string;
-  tags: string[];
-  category: string;
+  project: ProjectItem;
   index: number;
   gradient: string;
   liveLabel: string;
   codeLabel: string;
-  readMoreLabel: string;
-  showLessLabel: string;
-  liveUrl?: string;
-  repoUrl?: string;
+  privateLabel: string;
 }) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [isExpanded, setIsExpanded] = useState(false);
-
-  const maxLength = 140;
-  const isLongDescription = description.length > maxLength;
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientY - rect.top) / rect.height - 0.5) * 12;
-    const y = -((e.clientX - rect.left) / rect.width - 0.5) * 12;
-    setTilt({ x, y });
-  };
+  const { image, title, description, tags, category, role, period, liveUrl, repoUrl } = project;
+  const isPrivateRepo = repoUrl?.toLowerCase() === "private";
+  const meta = [role, period].filter(Boolean).join(" · ");
 
   return (
     <motion.div
@@ -73,31 +61,19 @@ function ProjectCard({
       exit={{ opacity: 0, y: 30, scale: 0.95 }}
       transition={{ duration: 0.4, delay: index * 0.06, ease: [0.25, 0.46, 0.45, 0.94] }}
     >
-      <div
-        className="group relative rounded-2xl border overflow-hidden cursor-pointer h-full flex flex-col"
+      <article
+        className="group relative rounded-2xl border overflow-hidden h-full flex flex-col transition-[border-color,box-shadow] duration-300 hover:border-violet-500/50"
         style={{
           borderColor: "var(--border-color)",
           background: "var(--bg-card)",
           boxShadow: "0 4px 24px rgba(0,0,0,0.3)",
-          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-          transition: "transform 0.15s ease, border-color 0.3s ease, box-shadow 0.3s ease",
-        }}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-        onMouseEnter={(e) => {
-          (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(139,92,246,0.5)";
-          (e.currentTarget as HTMLDivElement).style.boxShadow = "0 20px 60px rgba(0,0,0,0.5)";
-        }}
-        onMouseOut={(e) => {
-          (e.currentTarget as HTMLDivElement).style.borderColor = "var(--border-color)";
-          (e.currentTarget as HTMLDivElement).style.boxShadow = "0 4px 24px rgba(0,0,0,0.3)";
         }}
       >
         {/* Card image area */}
         <div className="h-50 relative overflow-hidden shrink-0" style={{ background: gradient }}>
           <div className="absolute inset-0 flex items-center justify-center">
-            {image && !image.includes("items.") ? (
-              <img src={image} alt={title} className="w-full h-full object-cover object-top" />
+            {image ? (
+              <img src={image} alt={title} loading="lazy" className="w-full h-full object-cover object-top" />
             ) : (
               <span className="text-6xl font-black opacity-10 select-none" style={{ color: "var(--text-primary)" }}>
                 {title.slice(0, 2).toUpperCase()}
@@ -113,63 +89,18 @@ function ProjectCard({
               {category}
             </span>
           </div>
-          {/* Hover overlay */}
-          <div
-            className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4"
-            style={{ background: "rgba(2,8,23,0.75)", backdropFilter: "blur(4px)" }}
-          >
-            {liveUrl && !liveUrl.includes("items.") && (
-              <a
-                href={liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold hover:scale-105 transition-transform"
-                style={{ background: "var(--accent-violet)", color: "#fff" }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <ExternalLink size={12} /> {liveLabel}
-              </a>
-            )}
-            {repoUrl && !repoUrl.includes("items.") && (
-              repoUrl.toLowerCase() === "private" ? (
-                <span
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold border cursor-not-allowed opacity-60"
-                  style={{ borderColor: "var(--border-color)", background: "var(--bg-glass)", color: "var(--text-secondary)" }}
-                  onClick={(e) => e.stopPropagation()}
-                  title="This repository is private"
-                >
-                  <FaGithub size={12} /> Private
-                </span>
-              ) : (
-                <a
-                  href={repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold border hover:scale-105 transition-transform"
-                  style={{ borderColor: "var(--border-color)", background: "var(--bg-glass)", color: "var(--text-primary)" }}
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <FaGithub size={12} /> {codeLabel}
-                </a>
-              )
-            )}
-          </div>
         </div>
 
         {/* Card content */}
         <div className="p-5 flex flex-col gap-3 flex-1">
-          <h3 className="font-bold text-lg" style={{ color: "var(--text-primary)" }}>{title}</h3>
-          <p className="text-sm leading-relaxed flex-1" style={{ color: "var(--text-secondary)" }}>
-            {isExpanded || !isLongDescription ? description : `${description.slice(0, maxLength)}...`}
-            {isLongDescription && (
-              <button
-                onClick={(e) => { e.preventDefault(); e.stopPropagation(); setIsExpanded(!isExpanded); }}
-                className="mx-1 font-semibold hover:underline cursor-pointer"
-                style={{ color: "var(--accent-violet)" }}
-              >
-                {isExpanded ? showLessLabel : readMoreLabel}
-              </button>
+          <div>
+            <h3 className="font-bold text-lg" style={{ color: "var(--text-primary)" }}>{title}</h3>
+            {meta && (
+              <p className="text-xs font-medium mt-1" style={{ color: "var(--accent-cyan)" }}>{meta}</p>
             )}
+          </div>
+          <p className="text-sm leading-relaxed flex-1" style={{ color: "var(--text-secondary)" }}>
+            {description}
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             {tags.map((tag) => (
@@ -186,8 +117,43 @@ function ProjectCard({
               </span>
             ))}
           </div>
+
+          {/* Links: always visible, keyboard and touch friendly */}
+          {(liveUrl || repoUrl) && (
+            <div className="flex flex-wrap gap-3 pt-3 mt-1 border-t" style={{ borderColor: "var(--border-color)" }}>
+              {liveUrl && (
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold hover:scale-105 transition-transform"
+                  style={{ background: "var(--accent-violet)", color: "#fff" }}
+                >
+                  <ExternalLink size={12} /> {liveLabel}
+                </a>
+              )}
+              {repoUrl && (isPrivateRepo ? (
+                <span
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold border opacity-60"
+                  style={{ borderColor: "var(--border-color)", background: "var(--bg-glass)", color: "var(--text-secondary)" }}
+                >
+                  <FaGithub size={12} /> {privateLabel}
+                </span>
+              ) : (
+                <a
+                  href={repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold border hover:scale-105 transition-transform"
+                  style={{ borderColor: "var(--border-color)", background: "var(--bg-glass)", color: "var(--text-primary)" }}
+                >
+                  <FaGithub size={12} /> {codeLabel}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
-      </div>
+      </article>
     </motion.div>
   );
 }
@@ -235,16 +201,8 @@ export default function Projects() {
     }
   };
 
-  const allProjects = PROJECT_IDS.map((id, i) => ({
-    id,
-    index: i,
-    image: t(`items.${id}.image`),
-    title: t(`items.${id}.title`),
-    description: t(`items.${id}.description`),
-    tags: t.raw(`items.${id}.tags`) as string[],
-    category: t(`items.${id}.category`),
-    liveUrl: t(`items.${id}.liveUrl`),
-    repoUrl: t(`items.${id}.repoUrl`),
+  const allProjects = (t.raw("items") as ProjectItem[]).map((p, i) => ({
+    ...p,
     gradient: PROJECT_GRADIENTS[i % PROJECT_GRADIENTS.length],
   }));
 
@@ -323,19 +281,12 @@ export default function Projects() {
             {filtered.map((p, visibleIndex) => (
               <ProjectCard
                 key={p.id}
+                project={p}
                 index={visibleIndex}
-                image={p.image}
-                title={p.title}
-                description={p.description}
-                tags={p.tags}
-                category={p.category}
                 gradient={p.gradient}
                 liveLabel={t("view_live")}
                 codeLabel={t("view_code")}
-                readMoreLabel={t("read_more")}
-                showLessLabel={t("show_less")}
-                liveUrl={p.liveUrl}
-                repoUrl={p.repoUrl}
+                privateLabel={t("private_repo")}
               />
             ))}
           </AnimatePresence>

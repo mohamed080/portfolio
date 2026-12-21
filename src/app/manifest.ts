@@ -2,10 +2,10 @@ import { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Mohamed Ayman — Full Stack Engineer",
+    name: "Mohamed Ayman — Full-Stack Developer (Frontend-focused)",
     short_name: "Mohamed Ayman",
     description:
-      "Portfolio of Mohamed Ayman, Full Stack Engineer specializing in React, Next.js & TypeScript.",
+      "Portfolio of Mohamed Ayman, a frontend-focused Full-Stack Developer (React, Next.js, Node.js).",
     start_url: "/en",
     display: "standalone",
     background_color: "#020817",

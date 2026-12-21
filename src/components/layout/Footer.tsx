@@ -1,5 +1,5 @@
   import { useTranslations, useLocale } from "next-intl";
-  import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
+  import { FaGithub, FaLinkedin } from "react-icons/fa";
 
   export default function Footer() {
     const t = useTranslations("footer");
@@ -9,7 +9,6 @@
     const socials = [
       { icon: FaGithub, href: "https://github.com/mohamed080", label: "GitHub" },
       { icon: FaLinkedin, href: "https://www.linkedin.com/in/mohamedayman13", label: "LinkedIn" },
-      { icon: FaTwitter, href: "https://x.com/Mohamed16193852", label: "Twitter" },
     ];
 
     return (

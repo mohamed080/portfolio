@@ -12,7 +12,7 @@
     "greeting": "Hello, I'm",
     "name": "Mohamed Ayman",
     "roles": [
-      "Full-Stack Developer",
+      "Full-Stack Developer (Frontend-focused)",
       "React.js & Next.js Developer",
       "Node.js & Express.js Developer"
     ],
@@ -26,15 +26,24 @@
   "about": {
     "badge": "About Me",
     "title": "Turning complex\nproblems into elegant\nsolutions.",
-    "bio1": "I'm a Full-Stack Developer with 1.5+ years of experience building end-to-end web applications — from pixel-perfect, responsive interfaces to scalable REST APIs and backend systems. My passion lies in crafting seamless user experiences backed by clean, maintainable code.",
-    "bio2": "When I'm not shipping features, you'll find me exploring emerging technologies across the stack — whether it's a new React pattern, a Node.js optimization, or diving into databases and DevOps tooling to make systems faster and more reliable.",
+    "bio1": "I'm a Full-Stack Developer with nearly 2 years of experience, mostly on the frontend with React and Next.js, and increasingly on the backend with Node.js, Express and MongoDB. I've worked at two companies in Egypt and built bilingual Arabic/English products for clients, including Lurina, an e-commerce store for the Saudi market that I built alone, end to end.",
+    "bio2": "I care about clean, maintainable code, fast pages, and interfaces that work as well in Arabic (RTL) as in English.",
     "stats": {
-      "projects": { "value": "15+", "label": "Projects Delivered" },
-      "years": { "value": "1.5+", "label": "Years Experience" },
-      "clients": { "value": "10+", "label": "Happy Clients" },
-      "commits": { "value": "500+", "label": "GitHub Commits" }
+      "years": {
+        "value": "~2",
+        "label": "Years of experience"
+      },
+      "companies": {
+        "value": "2",
+        "label": "Companies"
+      },
+      "projects": {
+        "label": "Projects shown below"
+      }
     },
-    "image_alt": "Mohamed Ayman — Full-Stack Developer"
+    "image_alt": "Mohamed Ayman — Full-Stack Developer (Frontend-focused)",
+    "badge_available": "Open to full-time & freelance",
+    "badge_experience": "Nearly 2 years' experience"
   },
   "projects": {
     "badge": "Featured Work",
@@ -42,8 +51,6 @@
     "subtitle": "A selection of work I'm proud of — from concept to deployment.",
     "view_live": "Live Demo",
     "view_code": "Source Code",
-    "read_more": "Read more",
-    "show_less": "Show less",
     "filter_all": "All",
     "filter_frontend": "Frontend",
     "filter_fullstack": "Full-Stack",
@@ -51,110 +58,238 @@
     "items": [
       {
         "id": "1",
+        "title": "Lurina - E-commerce for the Saudi Market",
+        "image": "",
+        "description": "Bilingual (Arabic/English) e-commerce store for the Saudi market, built for a client. Next.js storefront and admin dashboard on a Node.js/Express/MongoDB REST API, with JWT and Google sign-in, N-Genius and cash-on-delivery payments, delivery zones, time slots and driver assignment.",
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "React Query",
+          "Tailwind CSS",
+          "next-intl",
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "Mongoose",
+          "JWT",
+          "N-Genius",
+          "Cloudinary",
+          "Resend"
+        ],
+        "category": "Full-Stack",
+        "role": "Full-Stack · built alone for a client",
+        "period": "Oct – Dec 2026",
+        "liveUrl": "https://lurina.sa",
+        "repoUrl": ""
+      },
+      {
+        "id": "2",
         "title": "Taleora",
         "image": "/images/taleora.png",
-        "description": "A high-performance, bilingual (Arabic/English) e-commerce platform for children's books. Features a custom RTL-supported UI, secure Stripe integration, and a comprehensive admin dashboard for inventory and audit logging.",
-        "tags": ["Next.js", "TypeScript", "Tailwind CSS v4", "Zustand", "shadcn/ui", "react-hook-form", "zod"],
-        "category": "Frontend",
+        "description": "Bilingual (Arabic/English) children's book store with full RTL support and an admin dashboard. I built its payment verification: Google Gemini analyzes uploaded receipts, admins approve or reject via a Telegram bot, and Upstash Redis keeps payment status in sync.",
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "Tailwind CSS v4",
+          "Zustand",
+          "shadcn/ui",
+          "Zod",
+          "Google Gemini",
+          "Telegram Bot API",
+          "Upstash Redis"
+        ],
+        "category": "Full-Stack",
+        "role": "Frontend + payment verification backend",
+        "period": "Mar – Apr 2026",
         "liveUrl": "https://taleora-mu.vercel.app/en",
         "repoUrl": "private"
       },
       {
-        "id": "2",
+        "id": "3",
         "title": "Rento - Car Rental & Marketplace",
         "image": "/images/rento.webp",
-        "description": "A full-stack car rental and marketplace platform built as an NTI team project, connecting customers, traders, and admins. I was responsible for the frontend, implementing role-based workflows, protected routes, booking and purchase management, dashboards, and Arabic/English RTL/LTR localization.",
-        "tags": ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "React Query", "Redux Toolkit", "Zod", "next-intl"],
-        "category": "Full Stack",
+        "description": "Car rental and marketplace platform connecting customers, traders and admins. I built the frontend: role-based flows, protected routes, booking and purchase management, dashboards, and Arabic/English RTL/LTR.",
+        "tags": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "shadcn/ui",
+          "React Query",
+          "Redux Toolkit",
+          "Zod",
+          "next-intl"
+        ],
+        "category": "Full-Stack",
+        "role": "Frontend · NTI graduation team project",
         "liveUrl": "https://rento-frontend-rho.vercel.app/en",
         "repoUrl": "https://github.com/Cars-Rental/CarRental1"
       },
       {
-        "id": "3",
-        "title": "TKH University - CMS-Driven University Landing Page",
+        "id": "4",
+        "title": "TKH University - CMS-Driven Landing Page",
         "image": "/images/tkh-university.webp",
-        "description": "A fully CMS-driven university landing page built with Next.js 16 and Payload CMS. All website sections and content are managed through the Payload admin panel without hardcoded frontend content, with ISR and on-demand revalidation for fast, up-to-date pages, dynamic SEO metadata, media management, and responsive interactive UI.",
-        "tags": ["Next.js", "React", "TypeScript", "Payload CMS", "Tailwind CSS v4", "MongoDB", "GSAP", "React Hook Form", "Zod"],
-        "category": "Full Stack",
+        "description": "University landing page managed entirely from Payload CMS: every section is editable in the admin panel, with ISR and on-demand revalidation, dynamic SEO metadata and media management.",
+        "tags": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Payload CMS",
+          "Tailwind CSS v4",
+          "MongoDB",
+          "GSAP",
+          "React Hook Form",
+          "Zod"
+        ],
+        "category": "Full-Stack",
         "liveUrl": "https://tkh-university-landing.vercel.app/",
         "repoUrl": "https://github.com/mohamed080/tkh-university-landing"
       },
       {
-        "id": "4",
+        "id": "5",
         "title": "Sharek - Digital Business Cards SaaS",
         "image": "/images/sharek.png",
-        "description": "A SaaS platform for creating, managing, and sharing smart digital business cards with corporate dashboard features.",
-        "tags": ["React 19", "Tailwind CSS v4", "Axios", "Socket.io","react-colorful","react-phone-input-2", "swiper"],
+        "description": "SaaS for creating, managing and sharing digital business cards, with a dashboard for companies.",
+        "tags": [
+          "React 19",
+          "Tailwind CSS v4",
+          "Axios",
+          "Socket.io",
+          "react-colorful",
+          "react-phone-input-2",
+          "Swiper"
+        ],
         "category": "Frontend",
+        "role": "Frontend · built with a friend (we split the work)",
+        "period": "Sep – Dec 2025",
         "liveUrl": "https://sharke1.netlify.app",
         "repoUrl": "private"
       },
       {
-        "id": "5",
-        "title": "DentalSaaS - Clinic Management System",
-        "image": "/images/dentalSaaS.png",
-        "description": "A scalable SaaS platform for dental clinics offering an all-in-one management solution. It features interactive dental charting, smart appointment scheduling, automated patient follow-ups via WhatsApp/SMS, and comprehensive financial tracking.",
-        "tags": ["React 18", "MUI", "React Query", "Pusher", "Framer Motion", "MUI X-Charts", "React Router"],
-        "category": "Frontend",
-        "liveUrl": "https://hospital-mangment-ar.vercel.app/login",
-        "repoUrl": "private"
-      },
-      {
         "id": "6",
-        "title": "EduPlatform - Digital SAT & ACT Prep",
-        "image":"/images/edu.png",
-        "description": "A comprehensive educational platform for standardized test preparation (SAT, EST & ACT). Features timed practice tests with Desmos calculator integration, interactive quiz competitions with real-time VS matchmaking, score analytics with detailed breakdowns, video-based learning courses, and a full admin dashboard for content, subscription, and media management.",
-        "tags": ["React 19", "React Router", "MUI", "Bootstrap 5", "ApexCharts", "KaTeX", "Swiper", "jsPDF"],
+        "title": "Dental Clinic Management Dashboard",
+        "image": "/images/dentalSaaS.png",
+        "description": "Dashboard for dental clinics: interactive dental charting, appointment scheduling, patient follow-ups via WhatsApp/SMS, and financial tracking.",
+        "tags": [
+          "React 18",
+          "MUI",
+          "React Query",
+          "Pusher",
+          "Framer Motion",
+          "MUI X-Charts",
+          "React Router"
+        ],
         "category": "Frontend",
-        "liveUrl": "https://educational-platform.netlify.app",
-        "repoUrl": "https://github.com/mohamed080/educational-platform"
+        "role": "Frontend · built at CodeBox",
+        "period": "2024 – 2025",
+        "liveUrl": "https://hospital-sys-ar.netlify.app",
+        "repoUrl": "private"
       },
       {
         "id": "7",
-        "title": "FundX - Investment & Equity Crowdfunding",
-        "description": "A comprehensive equity crowdfunding platform that connects investors with promising startups. Features interactive investment portfolios, real-time equity negotiation, customized project discovery based on user preferences, and downloadable financial reports.",
-        "image": "/images/fundx.png",
-        "tags": ["React 19", "React Router", "React Query", "Chart.js", "Bootstrap 5", "jsPDF"],
+        "title": "EduPlatform - Digital SAT & ACT Prep",
+        "image": "/images/edu.png",
+        "description": "Test-prep platform for SAT, EST and ACT: timed practice tests with a Desmos calculator, live head-to-head quiz matches, score analytics, video courses and an admin dashboard.",
+        "tags": [
+          "React 19",
+          "React Router",
+          "MUI",
+          "Bootstrap 5",
+          "ApexCharts",
+          "KaTeX",
+          "Swiper",
+          "jsPDF"
+        ],
         "category": "Frontend",
-        "liveUrl": "https://graduation-projec.netlify.app/",
-        "repoUrl": "https://github.com/mohamed080/graduation-project"
+        "liveUrl": "https://educational-platform-zeta-opal.vercel.app/",
+        "repoUrl": "https://github.com/mohamed080/educational-platform"
       },
       {
         "id": "8",
-        "title": "Masfer Al-Atifi - Law Firm Website",
-        "image": "/images/masfer.png",
-        "description": "A premium, multi-page Arabic (RTL) website for a leading law firm in Riyadh. Features a cinematic hero with video background, smooth AOS scroll animations, an interactive services showcase, a Swiper-powered blog carousel, founder spotlight, and a full contact system with consultation booking.",
-        "tags": ["HTML5", "CSS3", "JavaScript", "Bootstrap 5", "Swiper.js", "AOS"],
+        "title": "FundX - Investment & Equity Crowdfunding",
+        "image": "/images/fundx.png",
+        "description": "Equity crowdfunding platform connecting investors with startups: investment portfolios, equity negotiation, personalized project discovery and downloadable financial reports.",
+        "tags": [
+          "React 19",
+          "React Router",
+          "React Query",
+          "Chart.js",
+          "Bootstrap 5",
+          "jsPDF"
+        ],
         "category": "Frontend",
-        "liveUrl": "https://masfer.netlify.app/",
-        "repoUrl": "private"
+        "period": "2024 – 2025",
+        "liveUrl": "https://graduation-project-sigma-nine.vercel.app/",
+        "repoUrl": "https://github.com/mohamed080/graduation-project"
       },
       {
         "id": "9",
+        "title": "Masfer Al-Atifi - Law Firm Website",
+        "image": "/images/masfer.png",
+        "description": "Multi-page Arabic (RTL) website for a law firm in Riyadh: video hero, scroll animations, services showcase, blog carousel and a consultation booking form.",
+        "tags": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "Bootstrap 5",
+          "Swiper.js",
+          "AOS"
+        ],
+        "category": "Frontend",
+        "liveUrl": "https://masfer.vercel.app/",
+        "repoUrl": "private"
+      },
+      {
+        "id": "10",
         "title": "Task Management App",
         "image": "/images/task-management.png",
-        "description": "A full-stack MERN task management application with secure authentication, per-user task isolation, CRUD operations, search, filtering, pagination, and robust API validation. Built with a TypeScript Express backend and a responsive React frontend.",
-        "tags": ["React", "TypeScript", "Node.js", "Express.js", "MongoDB", "JWT", "Zod", "TanStack Query", "Zustand", "Tailwind CSS"],
-        "category": "Full Stack",
+        "description": "MERN task manager with JWT auth, per-user task isolation, CRUD, search, filtering and pagination, built on a TypeScript Express API with request validation and a React frontend.",
+        "tags": [
+          "React",
+          "TypeScript",
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "JWT",
+          "Zod",
+          "TanStack Query",
+          "Zustand",
+          "Tailwind CSS"
+        ],
+        "category": "Full-Stack",
         "liveUrl": "https://task-management-client-rosy.vercel.app",
         "repoUrl": "https://github.com/mohamed080/task-management"
       },
       {
-        "id": "10",
+        "id": "11",
         "title": "CourseHub API",
         "image": "",
-        "description": "A production-ready REST API for an online learning platform with multi-role authentication, course and enrollment management, lesson comments, certificates, reviews, wishlists, instructor workflows, analytics, and integrated payment and media services.",
-        "tags": ["Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "Cloudinary", "Paymob", "Nodemailer", "Swagger", "Railway"],
+        "description": "REST API for an online learning platform: multi-role JWT auth with refresh tokens, courses, enrollments, certificates and reviews, Paymob payments, Cloudinary media and Swagger docs.",
+        "tags": [
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "Mongoose",
+          "JWT",
+          "Cloudinary",
+          "Paymob",
+          "Nodemailer",
+          "Swagger",
+          "Railway"
+        ],
         "category": "Backend",
+        "role": "Backend",
+        "period": "Jul 2026",
         "liveUrl": "",
         "repoUrl": "https://github.com/mohamed080/coursehub-api"
       }
-    ]
+    ],
+    "private_repo": "Private repo"
   },
   "skills": {
     "badge": "Technical Skills",
-    "title": "Technologies I\nlive and breathe.",
-    "subtitle": "A toolkit refined through years of real-world engineering.",
+    "title": "Tools I've\nbuilt with.",
+    "subtitle": "Technologies I've used in company, client and personal projects.",
     "categories": {
       "all": "All Stack",
       "frontend": "Frontend & UI",
@@ -162,49 +297,104 @@
       "database": "Databases & ORMs",
       "tools": "Tools & DevOps"
     },
-    "stats": {
-      "technologies": "Core Technologies",
-      "architecture": "Architecture & Clean Code",
-      "production": "Production-Grade Engineering"
-    },
     "items": {
       "frontend": [
-        { "name": "React / Next.js" },
-        { "name": "TypeScript" },
-        { "name": "JavaScript (ES6+)" },
-        { "name": "HTML5 / CSS3" },
-        { "name": "Tailwind CSS" },
-        { "name": "shadcn/ui" },
-        { "name": "Redux / Zustand" },
-        { "name": "React Query" },
-        { "name": "MUI / Bootstrap" },
-        { "name": "React Hook Form" },
-        { "name": "Axios" },
-        { "name": "Framer Motion" },
-        { "name": "GSAP" }
+        {
+          "name": "React / Next.js"
+        },
+        {
+          "name": "TypeScript"
+        },
+        {
+          "name": "JavaScript (ES6+)"
+        },
+        {
+          "name": "HTML5 / CSS3"
+        },
+        {
+          "name": "Tailwind CSS"
+        },
+        {
+          "name": "shadcn/ui"
+        },
+        {
+          "name": "Redux / Zustand"
+        },
+        {
+          "name": "React Query"
+        },
+        {
+          "name": "MUI / Bootstrap"
+        },
+        {
+          "name": "React Hook Form"
+        },
+        {
+          "name": "Axios"
+        },
+        {
+          "name": "Framer Motion"
+        },
+        {
+          "name": "GSAP"
+        }
       ],
       "backend": [
-        { "name": "Node.js" },
-        { "name": "Express.js" },
-        { "name": "RESTful APIs" },
-        { "name": "JWT Authentication" },
-        { "name": "Refresh Tokens" },
-        { "name": "Cookie Authentication" },
-        { "name": "Role-Based Authorization (RBAC)" },
-        { "name": "Express Validator" },
-        { "name": "Multer" },
-        { "name": "Nodemailer" },
-        { "name": "Zod Validation" }
+        {
+          "name": "Node.js"
+        },
+        {
+          "name": "Express.js"
+        },
+        {
+          "name": "RESTful APIs"
+        },
+        {
+          "name": "JWT Authentication"
+        },
+        {
+          "name": "Refresh Tokens"
+        },
+        {
+          "name": "Cookie Authentication"
+        },
+        {
+          "name": "Role-Based Authorization (RBAC)"
+        },
+        {
+          "name": "Express Validator"
+        },
+        {
+          "name": "Multer"
+        },
+        {
+          "name": "Nodemailer"
+        },
+        {
+          "name": "Zod Validation"
+        }
       ],
       "database": [
-        { "name": "MongoDB" },
-        { "name": "Mongoose" },
-        { "name": "PostgreSQL" },
-        { "name": "Prisma" }
+        {
+          "name": "MongoDB"
+        },
+        {
+          "name": "Mongoose"
+        },
+        {
+          "name": "PostgreSQL"
+        },
+        {
+          "name": "Prisma"
+        }
       ],
       "tools": [
-        { "name": "Git & GitHub" },
-        { "name": "Postman / Swagger" }
+        {
+          "name": "Git & GitHub"
+        },
+        {
+          "name": "Postman / Swagger"
+        }
       ]
     }
   },
@@ -214,32 +404,113 @@
     "items": [
       {
         "id": "1",
-        "role": "Frontend Developer",
-        "company": "Freelancer",
-        "period": "2025 — Present",
-        "location": "Mansoura, Egypt (Remote)",
-        "description": "Built and architected a bilingual (English/Arabic RTL) e-commerce platform for a children's book and sticker store. Developed a magical, animation-driven UI, a secure checkout flow, protected user profiles, and a comprehensive admin dashboard with audit logging.",
-        "tags": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Zustand", "React-Hook-Form", "Zod", "Framer Motion"]
+        "role": "Freelance Full-Stack Developer",
+        "company": "Lurina",
+        "period": "Oct 8 — Dec 20, 2026",
+        "location": "Remote",
+        "description": "Built a bilingual (Arabic/English, RTL/LTR) e-commerce store for the Saudi market for a client, alone and end to end. Next.js storefront and admin dashboard on a Node.js/Express/MongoDB REST API; JWT auth with rotating refresh tokens, Google OAuth, email verification, password reset and role-based access for staff, drivers and admins; N-Genius and cash-on-delivery payments with idempotency keys and MongoDB transactions; a bouquet builder with background-job image generation; delivery zones, time slots and driver assignment; technical SEO with localized metadata, JSON-LD and dynamic sitemaps.",
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "React Query",
+          "Tailwind CSS",
+          "next-intl",
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "Mongoose",
+          "JWT",
+          "Google OAuth",
+          "N-Genius",
+          "Cloudinary",
+          "Resend"
+        ]
       },
       {
         "id": "2",
+        "role": "Freelance Frontend Developer",
+        "company": "Taleora",
+        "period": "Mar 7 — Apr 30, 2026",
+        "location": "Remote",
+        "description": "Built a bilingual (Arabic/English) children's book and sticker store with full RTL support and an admin dashboard for inventory and audit logging. I also built its payment verification: customers upload a receipt, Google Gemini analyzes the image, admins approve or reject through a webhook-driven Telegram bot, and Upstash Redis keeps payment status in sync.",
+        "tags": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS v4",
+          "Zustand",
+          "Zod",
+          "Google Gemini",
+          "Telegram Bot API",
+          "Upstash Redis"
+        ]
+      },
+      {
+        "id": "3",
         "role": "Frontend Developer",
         "company": "Puiux Company",
         "period": "Nov 2025 — Dec 2025",
         "location": "Mansoura, Egypt",
         "description": "Developed foundational components for scalable web applications. Optimized performance using SSR and SSG in Next.js and implemented secure form handling with Zod schema validation.",
-        "tags": ["Next.js", "TypeScript", "React", "React-Query","React-hook-form", "Zod", "GSAP", "REST APIs"]
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "React",
+          "React-Query",
+          "React-hook-form",
+          "Zod",
+          "GSAP",
+          "REST APIs"
+        ]
       },
       {
-        "id": "3",
+        "id": "4",
+        "role": "Freelance Frontend Developer",
+        "company": "Sharek",
+        "period": "Sep 9 — Dec 18, 2025",
+        "location": "Remote",
+        "description": "Built the React frontend of a SaaS for creating, managing and sharing digital business cards, together with a friend; we split the work. Includes a dashboard for companies.",
+        "tags": [
+          "React 19",
+          "Tailwind CSS v4",
+          "Axios",
+          "Socket.io",
+          "Swiper"
+        ]
+      },
+      {
+        "id": "5",
         "role": "Frontend Developer",
-       "company": "Codebox Company",
+        "company": "Codebox Company",
         "period": "Feb 2024 — May 2025",
         "location": "Mansoura, Egypt",
-        "description": "Built and maintained over 30 reusable UI components with Redux Toolkit. Improved application speed through code splitting and lazy loading while delivering pixel-perfect, responsive interfaces.",
-        "tags": ["React", "Redux Toolkit", "RESTful APIs", "Responsive Design", "Performance Optimization"]
+        "description": "Built and maintained over 30 reusable UI components with Redux Toolkit. Improved application speed through code splitting and lazy loading while delivering pixel-perfect, responsive interfaces. Projects included the Dental Clinic Management Dashboard.",
+        "tags": [
+          "React",
+          "Redux Toolkit",
+          "RESTful APIs",
+          "Responsive Design",
+          "Performance Optimization"
+        ]
       }
-    ]
+    ],
+    "education": {
+      "title": "Education",
+      "items": [
+        {
+          "id": "1",
+          "school": "Mansoura University",
+          "degree": "BSc in Computer and Information Sciences, Software Engineering",
+          "period": "Oct 2021 — Jul 2025"
+        },
+        {
+          "id": "2",
+          "school": "National Telecommunication Institute (NTI)",
+          "degree": "Open-Source Applications Developer, 420-hour Full-Stack Web Development Program",
+          "period": "Apr 2026 — Jun 2026"
+        }
+      ]
+    }
   },
   "contact": {
     "badge": "Get In Touch",
@@ -259,20 +530,16 @@
     "info": {
       "email": "mohayman080@gmail.com",
       "location": "Cairo, Egypt",
-      "availability": "Available for freelance"
+      "availability": "Open to full-time roles and freelance projects"
     },
     "social": {
       "github": "GitHub",
       "linkedin": "LinkedIn",
-      "twitter": "Twitter",
       "dribbble": "Dribbble"
     }
   },
   "footer": {
     "rights": "All rights reserved.",
     "built_with": "Built with Next.js & ❤️"
-  },
-  "loader": {
-    "loading": "Loading"
   }
 }

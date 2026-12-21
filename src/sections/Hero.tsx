@@ -56,10 +56,10 @@ export default function Hero() {
 
   // GSAP entrance animation
   useEffect(() => {
-    const tl = gsap.timeline({ delay: 2.4 });
+    const tl = gsap.timeline({ delay: 0.1 });
 
     tl.fromTo(greetingRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" })
-      .fromTo(nameRef.current, { opacity: 0, y: 40, skewY: 3 }, { opacity: 1, y: 0, skewY: 0, duration: 0.9, ease: "power4.out" }, "-=0.3")
+      .fromTo(nameRef.current, { y: 40, skewY: 3 }, { y: 0, skewY: 0, duration: 0.9, ease: "power4.out" }, "-=0.3")
       .fromTo(roleRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, "-=0.4")
       .fromTo(taglineRef.current, { opacity: 0, y: 25 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, "-=0.3")
       .fromTo(ctaRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, "-=0.3")
@@ -165,7 +165,7 @@ export default function Hero() {
           {/* Name */}
           <h1
             ref={nameRef}
-            className="text-5xl sm:text-7xl md:text-8xl font-black leading-none tracking-tight mb-4 opacity-0"
+            className="text-5xl sm:text-7xl md:text-8xl font-black leading-none tracking-tight mb-4"
             style={{ color: "var(--text-primary)" }}
           >
             <span className="block">{t("name")}</span>
@@ -248,7 +248,7 @@ export default function Hero() {
                   }}
                 >
                   <a
-                    href="/cv/Mohamed Ayman - Frontend_Developer.pdf"
+                    href="/cv/mohamed-ayman-frontend-cv.pdf"
                     download
                     onClick={() => setCvDropdownOpen(false)}
                     className="flex items-center gap-3 px-5 py-3 text-sm font-medium transition-colors duration-150"
@@ -267,7 +267,7 @@ export default function Hero() {
                   </a>
                   <div style={{ height: "1px", background: "var(--border-color)" }} />
                   <a
-                    href="/cv/Mohamed Ayman - Full-Stack_Developer.pdf"
+                    href="/cv/mohamed-ayman-fullstack-cv.pdf"
                     download
                     onClick={() => setCvDropdownOpen(false)}
                     className="flex items-center gap-3 px-5 py-3 text-sm font-medium transition-colors duration-150"

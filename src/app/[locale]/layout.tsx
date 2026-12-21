@@ -9,7 +9,6 @@ import "../globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import CustomCursor from "@/components/layout/CustomCursor";
-import PageLoader from "@/components/layout/PageLoader";
 import JsonLd from "@/components/seo/JsonLd";
 
 /* ---------------- Fonts (BEST WAY) ---------------- */
@@ -31,25 +30,24 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "Mohamed Ayman — Full Stack Engineer",
+    default: "Mohamed Ayman — Full-Stack Developer (Frontend-focused)",
     template: "%s | Mohamed Ayman",
   },
 
   description:
-    "Portfolio of Mohamed Ayman, a Full Stack Engineer & Frontend Developer from Egypt. Specializing in React, Next.js, TypeScript, and scalable web applications. Available for freelance and full-time opportunities.",
+    "Portfolio of Mohamed Ayman, a frontend-focused Full-Stack Developer in Cairo, Egypt, working with React, Next.js, TypeScript, Node.js and MongoDB. Open to full-time roles and freelance projects.",
 
   keywords: [
     "Mohamed Ayman",
     "Mohamed Ayman developer",
     "Mohamed Ayman portfolio",
-    "Full Stack Engineer Egypt",
+    "Full-Stack Developer Egypt",
     "Full Stack Developer",
     "Frontend Developer Egypt",
     "React Developer",
     "Next.js Developer",
     "TypeScript Developer",
     "Frontend Developer portfolio",
-    "Mansoura developer",
     "مطور واجهات",
     "مطور ويب",
     "React",
@@ -91,27 +89,16 @@ export const metadata: Metadata = {
     alternateLocale: "ar_EG",
     url: SITE_URL,
     siteName: "Mohamed Ayman — Portfolio",
-    title: "Mohamed Ayman — Full Stack Engineer",
+    title: "Mohamed Ayman — Full-Stack Developer (Frontend-focused)",
     description:
-      "Full Stack Engineer & Frontend Developer specializing in React, Next.js, and TypeScript. Crafting digital experiences at the intersection of design and engineering.",
-    images: [
-      {
-        url: "/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Mohamed Ayman — Full Stack Engineer Portfolio",
-        type: "image/png",
-      },
-    ],
+      "Frontend-focused Full-Stack Developer in Cairo, Egypt, working with React, Next.js, TypeScript, Node.js and MongoDB.",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Mohamed Ayman — Full Stack Engineer",
+    title: "Mohamed Ayman — Full-Stack Developer (Frontend-focused)",
     description:
-      "Full Stack Engineer & Frontend Developer specializing in React, Next.js, and TypeScript. Available for freelance and full-time opportunities.",
-    images: ["/opengraph-image.png"],
-    creator: "@mohamedayman",
+      "Frontend-focused Full-Stack Developer in Cairo, Egypt. Open to full-time roles and freelance projects.",
   },
 
   verification: {
@@ -148,7 +135,6 @@ export default async function LocaleLayout({ children, params }: Props) {
         <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem>
           <NextIntlClientProvider messages={messages}>
             <JsonLd />
-            <PageLoader />
             <CustomCursor />
             <Header />
             <main id="main-content">{children}</main>

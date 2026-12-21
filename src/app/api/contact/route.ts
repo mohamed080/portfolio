@@ -7,7 +7,8 @@ export async function POST(req: Request) {
   try {
     const { name, email, subject, message } = await req.json();
 
-    const data = await resend.emails.send({
+    // The Resend SDK reports failures in `error` instead of throwing.
+    const { data, error } = await resend.emails.send({
       from: 'Contact Form <onboarding@resend.dev>', // Use a verified domain later
       to: "mohayman080@gmail.com", // YOUR EMAIL HERE
       subject: `New Message: ${subject}`,
@@ -22,8 +23,14 @@ export async function POST(req: Request) {
       `,
     });
 
-    return NextResponse.json(data);
+    if (error) {
+      console.error('Resend error:', error);
+      return NextResponse.json({ error: 'Email delivery failed' }, { status: 502 });
+    }
+
+    return NextResponse.json({ id: data?.id });
   } catch (error) {
-    return NextResponse.json({ error });
+    console.error('Contact route error:', error);
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
