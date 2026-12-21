@@ -40,7 +40,7 @@ export default function Header() {
     gsap.fromTo(
       headerRef.current,
       { y: -80, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", delay: 2.2 },
+      { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
     );
   }, []);
 

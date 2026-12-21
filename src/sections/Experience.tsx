@@ -4,16 +4,33 @@ import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { MapPin, Calendar } from "lucide-react";
+import { MapPin, Calendar, GraduationCap } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const EXP_IDS = ["0", "1", "2"] as const;
+type ExperienceItem = {
+  id: string;
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  description: string;
+  tags: string[];
+};
+
+type EducationItem = {
+  id: string;
+  school: string;
+  degree: string;
+  period: string;
+};
 
 export default function Experience() {
   const t = useTranslations("experience");
   const sectionRef = useRef<HTMLElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
+  const items = t.raw("items") as ExperienceItem[];
+  const education = t.raw("education.items") as EducationItem[];
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -125,14 +142,8 @@ export default function Experience() {
           </div>
 
           <div className="space-y-8">
-            {EXP_IDS.map((id, i) => {
-              const tags = [
-                t(`items.${id}.tags.0`),
-                t(`items.${id}.tags.1`),
-                t(`items.${id}.tags.2`),
-                t(`items.${id}.tags.3`),
-              ];
-
+            {items.map((item, i) => {
+              const { id, tags } = item;
               return (
                 <div key={id} className="exp-entry relative flex gap-6 sm:gap-10 group">
                   {/* Dot */}
@@ -168,39 +179,24 @@ export default function Experience() {
                       (e.currentTarget as HTMLDivElement).style.borderColor = "var(--border-color)";
                     }}
                   >
-                    <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
-                      <div>
-                        <h3 className="text-lg font-bold mb-0.5" style={{ color: "var(--text-primary)" }}>
-                          {t(`items.${id}.role`)}
-                        </h3>
-                        <p className="font-semibold text-gradient text-sm">{t(`items.${id}.company`)}</p>
-                      </div>
-                      {i === 0 && (
-                        <span
-                          className="text-xs px-2.5 py-1 rounded-full font-medium shrink-0"
-                          style={{
-                            background: "rgba(16,185,129,0.15)",
-                            color: "#10b981",
-                            border: "1px solid rgba(16,185,129,0.3)",
-                            animation: "pulse-glow 2s ease-in-out infinite",
-                          }}
-                        >
-                          ● Current
-                        </span>
-                      )}
+                    <div className="mb-3">
+                      <h3 className="text-lg font-bold mb-0.5" style={{ color: "var(--text-primary)" }}>
+                        {item.role}
+                      </h3>
+                      <p className="font-semibold text-gradient text-sm">{item.company}</p>
                     </div>
 
                     <div className="flex flex-wrap gap-4 mb-4">
                       <span className="flex items-center gap-1.5 text-xs" style={{ color: "var(--text-muted)" }}>
-                        <Calendar size={12} /> {t(`items.${id}.period`)}
+                        <Calendar size={12} /> {item.period}
                       </span>
                       <span className="flex items-center gap-1.5 text-xs" style={{ color: "var(--text-muted)" }}>
-                        <MapPin size={12} /> {t(`items.${id}.location`)}
+                        <MapPin size={12} /> {item.location}
                       </span>
                     </div>
 
                     <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--text-secondary)" }}>
-                      {t(`items.${id}.description`)}
+                      {item.description}
                     </p>
 
                     <div className="flex flex-wrap gap-2">
@@ -222,6 +218,32 @@ export default function Experience() {
                 </div>
               );
             })}
+          </div>
+        </div>
+
+        {/* Education */}
+        <div className="mt-16">
+          <h3
+            className="flex items-center gap-2 text-2xl font-bold mb-6"
+            style={{ color: "var(--text-primary)" }}
+          >
+            <GraduationCap size={22} style={{ color: "var(--accent-violet)" }} />
+            {t("education.title")}
+          </h3>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {education.map((edu) => (
+              <div
+                key={edu.id}
+                className="glass rounded-xl border p-5"
+                style={{ borderColor: "var(--border-color)", background: "var(--bg-card)" }}
+              >
+                <p className="font-bold" style={{ color: "var(--text-primary)" }}>{edu.school}</p>
+                <p className="text-sm mt-1" style={{ color: "var(--text-secondary)" }}>{edu.degree}</p>
+                <p className="flex items-center gap-1.5 text-xs mt-3" style={{ color: "var(--text-muted)" }}>
+                  <Calendar size={12} /> {edu.period}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

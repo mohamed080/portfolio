@@ -15,9 +15,9 @@ const personSchema = {
   name: "Mohamed Ayman",
   url: SITE_URL,
   image: `${SITE_URL}/images/profile.jpg`,
-  jobTitle: "Full Stack Engineer",
+  jobTitle: "Full-Stack Developer (Frontend-focused)",
   description:
-    "Full Stack Engineer & Frontend Developer from Mansoura, Egypt. Specializing in React, Next.js, TypeScript, and scalable web applications.",
+    "Frontend-focused Full-Stack Developer in Cairo, Egypt, working with React, Next.js, TypeScript, Node.js and MongoDB.",
   email: "mohayman080@gmail.com",
   nationality: "Egyptian",
   knowsAbout: [
@@ -28,7 +28,7 @@ const personSchema = {
     "Tailwind CSS",
     "Node.js",
     "Frontend Development",
-    "Full Stack Engineering",
+    "Full-Stack Development",
     "UI/UX Design",
     "REST APIs",
     "Web Performance",
@@ -37,13 +37,9 @@ const personSchema = {
     "https://github.com/mohamed080",
     "https://www.linkedin.com/in/mohamedayman13/",
   ],
-  worksFor: {
-    "@type": "Organization",
-    name: "Freelancer",
-  },
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Mansoura",
+    addressLocality: "Cairo",
     addressCountry: "EG",
   },
 };
@@ -54,7 +50,7 @@ const websiteSchema = {
   name: "Mohamed Ayman — Portfolio",
   url: SITE_URL,
   description:
-    "Portfolio of Mohamed Ayman, a Full Stack Engineer specializing in React, Next.js, and TypeScript.",
+    "Portfolio of Mohamed Ayman, a frontend-focused Full-Stack Developer working with React, Next.js, TypeScript and Node.js.",
   author: {
     "@type": "Person",
     name: "Mohamed Ayman",
