@@ -64,7 +64,7 @@
       {
         "id": "1",
         "title": "Lurina - E-commerce for the Saudi Market",
-        "image": "/images/lurina.png",
+        "image": "/images/lurina.webp",
         "description": "Bilingual (Arabic/English) e-commerce store for the Saudi market, built for a client. Next.js storefront and admin dashboard on a Node.js/Express/MongoDB REST API, with JWT and Google sign-in, N-Genius and cash-on-delivery payments, delivery zones, time slots and driver assignment.",
         "tags": [
           "Next.js",
@@ -90,7 +90,7 @@
       {
         "id": "2",
         "title": "Taleora",
-        "image": "/images/taleora.png",
+        "image": "/images/taleora.webp",
         "description": "Bilingual (Arabic/English) children's book store with full RTL support and an admin dashboard. I built its payment verification: Google Gemini analyzes uploaded receipts, admins approve or reject via a Telegram bot, and Upstash Redis keeps payment status in sync.",
         "tags": [
           "Next.js",
@@ -154,7 +154,7 @@
       {
         "id": "5",
         "title": "Sharek - Digital Business Cards SaaS",
-        "image": "/images/sharek.png",
+        "image": "/images/sharek.webp",
         "description": "SaaS for creating, managing and sharing digital business cards, with a dashboard for companies.",
         "tags": [
           "React 19",
@@ -174,7 +174,7 @@
       {
         "id": "6",
         "title": "Dental Clinic Management Dashboard",
-        "image": "/images/dentalSaaS.png",
+        "image": "/images/dentalSaaS.webp",
         "description": "Dashboard for dental clinics: interactive dental charting, appointment scheduling, patient follow-ups via WhatsApp/SMS, and financial tracking.",
         "tags": [
           "React 18",
@@ -194,7 +194,7 @@
       {
         "id": "7",
         "title": "EduPlatform - Digital SAT & ACT Prep",
-        "image": "/images/edu.png",
+        "image": "/images/edu.webp",
         "description": "Test-prep platform for SAT, EST and ACT: timed practice tests with a Desmos calculator, live head-to-head quiz matches, score analytics, video courses and an admin dashboard.",
         "tags": [
           "React 19",
@@ -215,7 +215,7 @@
       {
         "id": "8",
         "title": "FundX - Investment & Equity Crowdfunding",
-        "image": "/images/fundx.png",
+        "image": "/images/fundx.webp",
         "description": "Equity crowdfunding platform connecting investors with startups: investment portfolios, equity negotiation, personalized project discovery and downloadable financial reports.",
         "tags": [
           "React 19",
@@ -234,7 +234,7 @@
       {
         "id": "9",
         "title": "Masfer Al-Atifi - Law Firm Website",
-        "image": "/images/masfer.png",
+        "image": "/images/masfer.webp",
         "description": "Multi-page Arabic (RTL) website for a law firm in Riyadh: video hero, scroll animations, services showcase, blog carousel and a consultation booking form.",
         "tags": [
           "HTML5",
@@ -251,7 +251,7 @@
       {
         "id": "10",
         "title": "Task Management App",
-        "image": "/images/task-management.png",
+        "image": "/images/task-management.webp",
         "description": "MERN task manager with JWT auth, per-user task isolation, CRUD, search, filtering and pagination, built on a TypeScript Express API with request validation and a React frontend.",
         "tags": [
           "React",

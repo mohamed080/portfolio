@@ -64,7 +64,7 @@
       {
         "id": "1",
         "title": "Lurina - متجر إلكتروني للسوق السعودي",
-        "image": "/images/lurina.png",
+        "image": "/images/lurina.webp",
         "description": "متجر إلكتروني ثنائي اللغة (عربي/إنجليزي) للسوق السعودي، بنيته لعميل. واجهة متجر ولوحة تحكم بـ Next.js فوق REST API بـ Node.js و Express و MongoDB، مع مصادقة JWT وتسجيل الدخول عبر Google، والدفع عبر N-Genius أو عند الاستلام، ومناطق توصيل ومواعيد تسليم وتعيين السائقين.",
         "tags": [
           "Next.js",
@@ -90,7 +90,7 @@
       {
         "id": "2",
         "title": "Taleora",
-        "image": "/images/taleora.png",
+        "image": "/images/taleora.webp",
         "description": "متجر ثنائي اللغة (عربي/إنجليزي) لكتب الأطفال بدعم كامل للاتجاه من اليمين لليسار (RTL) ولوحة تحكم إدارية. بنيت نظام التحقق من الدفع: يحلل Google Gemini إيصالات الدفع المرفوعة، ويوافق المدير أو يرفض عبر بوت Telegram، ويحافظ Upstash Redis على تزامن حالة الدفع.",
         "tags": [
           "Next.js",
@@ -154,7 +154,7 @@
       {
         "id": "5",
         "title": "شارك - منصة بطاقات العمل الرقمية (SaaS)",
-        "image": "/images/sharek.png",
+        "image": "/images/sharek.webp",
         "description": "منصة SaaS لإنشاء وإدارة ومشاركة بطاقات العمل الرقمية، مع لوحة تحكم للشركات.",
         "tags": [
           "React 19",
@@ -174,7 +174,7 @@
       {
         "id": "6",
         "title": "لوحة إدارة عيادات الأسنان",
-        "image": "/images/dentalSaaS.png",
+        "image": "/images/dentalSaaS.webp",
         "description": "لوحة تحكم لعيادات الأسنان: مخطط تفاعلي للأسنان، وجدولة المواعيد، ومتابعة المرضى عبر واتساب والرسائل القصيرة، وتتبع مالي.",
         "tags": [
           "React 18",
@@ -194,7 +194,7 @@
       {
         "id": "7",
         "title": "EduPlatform - منصة التحضير لاختبارات SAT و ACT",
-        "image": "/images/edu.png",
+        "image": "/images/edu.webp",
         "description": "منصة للتحضير لاختبارات SAT و EST و ACT: اختبارات تدريبية مؤقتة مع آلة Desmos الحاسبة، ومسابقات مباشرة بين طالبين، وتحليلات للدرجات، ودورات بالفيديو، ولوحة تحكم إدارية.",
         "tags": [
           "React 19",
@@ -215,7 +215,7 @@
       {
         "id": "8",
         "title": "FundX - منصة التمويل الجماعي والاستثمار",
-        "image": "/images/fundx.png",
+        "image": "/images/fundx.webp",
         "description": "منصة تمويل جماعي بالحصص تربط المستثمرين بالشركات الناشئة: محافظ استثمارية، وتفاوض على الحصص، واقتراح مشاريع حسب اهتمامات المستخدم، وتقارير مالية قابلة للتحميل.",
         "tags": [
           "React 19",
@@ -234,7 +234,7 @@
       {
         "id": "9",
         "title": "مسفر العاطفي - موقع مكتب محاماة",
-        "image": "/images/masfer.png",
+        "image": "/images/masfer.webp",
         "description": "موقع عربي (RTL) متعدد الصفحات لمكتب محاماة في الرياض: واجهة رئيسية بخلفية فيديو، وحركات عند التمرير، وعرض للخدمات، وعارض شرائح للمدونة، ونموذج لحجز الاستشارات.",
         "tags": [
           "HTML5",
@@ -251,7 +251,7 @@
       {
         "id": "10",
         "title": "Task Management App - تطبيق إدارة المهام",
-        "image": "/images/task-management.png",
+        "image": "/images/task-management.webp",
         "description": "تطبيق إدارة مهام (MERN) بمصادقة JWT، وعزل مهام كل مستخدم، وعمليات CRUD، وبحث وتصفية وتقسيم للصفحات، مبني على API بـ Express و TypeScript مع التحقق من البيانات وواجهة React.",
         "tags": [
           "React",
