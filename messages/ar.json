@@ -29,16 +29,21 @@
     "bio1": "أنا مطور Full-Stack بخبرة تقارب سنتين، أغلبها في الواجهات الأمامية باستخدام React و Next.js، ومتزايدة في الواجهة الخلفية باستخدام Node.js و Express و MongoDB. عملت في شركتين في مصر، وبنيت منتجات ثنائية اللغة (عربي/إنجليزي) لعملاء، منها Lurina، متجر إلكتروني للسوق السعودي بنيته بمفردي بالكامل من البداية للنهاية.",
     "bio2": "أهتم بكتابة كود نظيف وسهل الصيانة، وصفحات سريعة، وواجهات تعمل بنفس الجودة بالعربية (RTL) والإنجليزية.",
     "stats": {
+      "projects": {
+        "value": "+15",
+        "label": "مشروع مُسلَّم"
+      },
       "years": {
         "value": "2",
-        "label": "سنوات خبرة (تقريبًا)"
+        "label": "سنوات خبرة"
       },
-      "companies": {
-        "value": "2",
-        "label": "شركات"
+      "clients": {
+        "value": "+10",
+        "label": "عميل راضٍ"
       },
-      "projects": {
-        "label": "مشاريع معروضة بالأسفل"
+      "commits": {
+        "value": "+500",
+        "label": "Git Commit"
       }
     },
     "image_alt": "محمد أيمن — مطور Full-Stack (بتركيز على الواجهات الأمامية)",
@@ -59,7 +64,7 @@
       {
         "id": "1",
         "title": "Lurina - متجر إلكتروني للسوق السعودي",
-        "image": "",
+        "image": "/images/lurina.png",
         "description": "متجر إلكتروني ثنائي اللغة (عربي/إنجليزي) للسوق السعودي، بنيته لعميل. واجهة متجر ولوحة تحكم بـ Next.js فوق REST API بـ Node.js و Express و MongoDB، مع مصادقة JWT وتسجيل الدخول عبر Google، والدفع عبر N-Genius أو عند الاستلام، ومناطق توصيل ومواعيد تسليم وتعيين السائقين.",
         "tags": [
           "Next.js",
@@ -142,6 +147,7 @@
           "Zod"
         ],
         "category": "Full-Stack",
+        "period": "يوليو 2026",
         "liveUrl": "https://tkh-university-landing.vercel.app/",
         "repoUrl": "https://github.com/mohamed080/tkh-university-landing"
       },
@@ -160,7 +166,7 @@
           "Swiper"
         ],
         "category": "واجهة أمامية",
-        "role": "واجهة أمامية · مع صديق (قسّمنا العمل)",
+        "role": "واجهة أمامية ·",
         "period": "سبتمبر – ديسمبر 2025",
         "liveUrl": "https://sharke1.netlify.app",
         "repoUrl": "private"
@@ -201,6 +207,8 @@
           "jsPDF"
         ],
         "category": "واجهة أمامية",
+        "role": "واجهة أمامية · في شركة CodeBox",
+        "period": "مارس – مايو 2025",
         "liveUrl": "https://educational-platform-zeta-opal.vercel.app/",
         "repoUrl": "https://github.com/mohamed080/educational-platform"
       },
@@ -218,6 +226,7 @@
           "jsPDF"
         ],
         "category": "واجهة أمامية",
+        "role": "واجهة أمامية · مشروع تخرج جماعي في جامعة المنصورة",
         "period": "2024 – 2025",
         "liveUrl": "https://graduation-project-sigma-nine.vercel.app/",
         "repoUrl": "https://github.com/mohamed080/graduation-project"
@@ -284,7 +293,9 @@
         "repoUrl": "https://github.com/mohamed080/coursehub-api"
       }
     ],
-    "private_repo": "مستودع خاص"
+    "private_repo": "مستودع خاص",
+    "read_more": "اقرأ المزيد",
+    "show_less": "عرض أقل"
   },
   "skills": {
     "badge": "المهارات التقنية",

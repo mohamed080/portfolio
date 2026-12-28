@@ -29,16 +29,21 @@
     "bio1": "I'm a Full-Stack Developer with nearly 2 years of experience, mostly on the frontend with React and Next.js, and increasingly on the backend with Node.js, Express and MongoDB. I've worked at two companies in Egypt and built bilingual Arabic/English products for clients, including Lurina, an e-commerce store for the Saudi market that I built alone, end to end.",
     "bio2": "I care about clean, maintainable code, fast pages, and interfaces that work as well in Arabic (RTL) as in English.",
     "stats": {
-      "years": {
-        "value": "~2",
-        "label": "Years of experience"
-      },
-      "companies": {
-        "value": "2",
-        "label": "Companies"
-      },
       "projects": {
-        "label": "Projects shown below"
+        "value": "15+",
+        "label": "Projects Delivered"
+      },
+      "years": {
+        "value": "2",
+        "label": "Years Experience"
+      },
+      "clients": {
+        "value": "10+",
+        "label": "Happy Clients"
+      },
+      "commits": {
+        "value": "500+",
+        "label": "GitHub Commits"
       }
     },
     "image_alt": "Mohamed Ayman — Full-Stack Developer (Frontend-focused)",
@@ -59,7 +64,7 @@
       {
         "id": "1",
         "title": "Lurina - E-commerce for the Saudi Market",
-        "image": "",
+        "image": "/images/lurina.png",
         "description": "Bilingual (Arabic/English) e-commerce store for the Saudi market, built for a client. Next.js storefront and admin dashboard on a Node.js/Express/MongoDB REST API, with JWT and Google sign-in, N-Genius and cash-on-delivery payments, delivery zones, time slots and driver assignment.",
         "tags": [
           "Next.js",
@@ -142,6 +147,7 @@
           "Zod"
         ],
         "category": "Full-Stack",
+        "period": "Jul 2026",
         "liveUrl": "https://tkh-university-landing.vercel.app/",
         "repoUrl": "https://github.com/mohamed080/tkh-university-landing"
       },
@@ -160,7 +166,7 @@
           "Swiper"
         ],
         "category": "Frontend",
-        "role": "Frontend · built with a friend (we split the work)",
+        "role": "Frontend",
         "period": "Sep – Dec 2025",
         "liveUrl": "https://sharke1.netlify.app",
         "repoUrl": "private"
@@ -201,6 +207,8 @@
           "jsPDF"
         ],
         "category": "Frontend",
+        "role": "Frontend · built at CodeBox",
+        "period": "Mar – May 2025",
         "liveUrl": "https://educational-platform-zeta-opal.vercel.app/",
         "repoUrl": "https://github.com/mohamed080/educational-platform"
       },
@@ -218,6 +226,7 @@
           "jsPDF"
         ],
         "category": "Frontend",
+        "role": "Frontend · Mansoura University graduation team project",
         "period": "2024 – 2025",
         "liveUrl": "https://graduation-project-sigma-nine.vercel.app/",
         "repoUrl": "https://github.com/mohamed080/graduation-project"
@@ -284,7 +293,9 @@
         "repoUrl": "https://github.com/mohamed080/coursehub-api"
       }
     ],
-    "private_repo": "Private repo"
+    "private_repo": "Private repo",
+    "read_more": "Read more",
+    "show_less": "Show less"
   },
   "skills": {
     "badge": "Technical Skills",
