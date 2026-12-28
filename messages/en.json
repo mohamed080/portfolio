@@ -542,18 +542,31 @@
       "sending": "Sending...",
       "success_title": "Message sent!",
       "success_desc": "Thank you for reaching out. I'll get back to you within 24 hours.",
-      "error": "Something went wrong. Please try again."
+      "error": "Something went wrong. Please try again.",
+      "errors": {
+        "name_min": "Name must be at least 2 characters",
+        "email_invalid": "Please enter a valid email address",
+        "subject_min": "Subject must be at least 3 characters",
+        "message_min": "Message must be at least 10 characters",
+        "too_long": "This field is too long"
+      },
+      "send_another": "Send another"
     },
     "info": {
       "email": "mohayman080@gmail.com",
       "location": "Cairo, Egypt",
-      "availability": "Open to full-time roles and freelance projects"
+      "availability": "Open to full-time roles and freelance projects",
+      "email_label": "Email",
+      "location_label": "Location",
+      "status_label": "Status"
     },
     "social": {
       "github": "GitHub",
       "linkedin": "LinkedIn",
-      "dribbble": "Dribbble"
-    }
+      "dribbble": "Dribbble",
+      "find_me": "Find me on"
+    },
+    "quote": "The best code is the code that solves the problem simply and scales gracefully."
   },
   "footer": {
     "rights": "All rights reserved.",
