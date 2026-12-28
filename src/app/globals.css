@@ -345,10 +345,6 @@ body {
   transform-origin: left;
 }
 
-/* ─── Hide default cursor when custom cursor is active ── */
-.custom-cursor-active * {
-  cursor: none !important;
-}
 /* ─── Reduced motion (OS "Reduce motion" setting) ────── */
 @media (prefers-reduced-motion: reduce) {
   *,
