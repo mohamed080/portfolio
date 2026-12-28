@@ -516,6 +516,7 @@
     "education": {
       "title": "التعليم",
       "view_certificate": "عرض الشهادة",
+      "score_label": "الدرجة",
       "items": [
         {
           "id": "1",
@@ -528,7 +529,8 @@
           "school": "المعهد القومي للاتصالات (NTI)",
           "degree": "مطور تطبيقات مفتوحة المصدر — برنامج تطوير ويب Full-Stack لمدة 540 ساعة (مبادرة شباب مصر الرقمية)",
           "period": "أبريل 2026 — يونيو 2026",
-          "certificateUrl": "/certificates/nti-certificate.pdf"
+          "certificateUrl": "/certificates/nti-certificate.pdf",
+          "score": "96%"
         }
       ]
     }

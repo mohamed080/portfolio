@@ -25,6 +25,8 @@ type EducationItem = {
   period: string;
   /** Optional link to a certificate (a file in /public or an external URL). */
   certificateUrl?: string;
+  /** Optional final score, as printed on the certificate. */
+  score?: string;
 };
 
 export default function Experience() {
@@ -244,6 +246,15 @@ export default function Experience() {
                 <div className="flex flex-wrap items-center justify-between gap-3 mt-3">
                   <p className="flex items-center gap-1.5 text-xs" style={{ color: "var(--text-muted)" }}>
                     <Calendar size={12} /> {edu.period}
+                    {edu.score && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>
+                          {t("education.score_label")}:{" "}
+                          <span className="font-semibold" style={{ color: "var(--accent-cyan)" }}>{edu.score}</span>
+                        </span>
+                      </>
+                    )}
                   </p>
                   {edu.certificateUrl && (
                     <a
