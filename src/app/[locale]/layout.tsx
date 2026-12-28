@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { ThemeProvider } from "next-themes";
 import { routing } from "@/i18n/routing";
 import { Inter, Noto_Naskh_Arabic } from "next/font/google";
@@ -27,87 +27,85 @@ const arabic = Noto_Naskh_Arabic({
 /* ---------------- Metadata ---------------- */
 const SITE_URL = "https://portfolio-ma-rouge.vercel.app";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+type MetadataProps = {
+  params: Promise<{ locale: string }>;
+};
 
-  title: {
-    default: "Mohamed Ayman — Full-Stack Developer (Frontend-focused)",
-    template: "%s | Mohamed Ayman",
-  },
+export async function generateMetadata({ params }: MetadataProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const isArabic = locale === "ar";
+  const pageUrl = `${SITE_URL}/${locale}`;
 
-  description:
-    "Portfolio of Mohamed Ayman, a frontend-focused Full-Stack Developer in Cairo, Egypt, working with React, Next.js, TypeScript, Node.js and MongoDB. Open to full-time roles and freelance projects.",
+  return {
+    metadataBase: new URL(SITE_URL),
 
-  keywords: [
-    "Mohamed Ayman",
-    "Mohamed Ayman developer",
-    "Mohamed Ayman portfolio",
-    "Full-Stack Developer Egypt",
-    "Full Stack Developer",
-    "Frontend Developer Egypt",
-    "React Developer",
-    "Next.js Developer",
-    "TypeScript Developer",
-    "Frontend Developer portfolio",
-    "مطور واجهات",
-    "مطور ويب",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "JavaScript",
-    "Tailwind CSS",
-    "web developer for hire",
-    "freelance frontend developer",
-  ],
+    title: {
+      default: t("title"),
+      template: "%s | Mohamed Ayman",
+    },
 
-  authors: [{ name: "Mohamed Ayman", url: SITE_URL }],
+    description: t("description"),
 
-  creator: "Mohamed Ayman",
-  publisher: "Mohamed Ayman",
+    keywords: [
+      "Mohamed Ayman",
+      "Mohamed Ayman developer",
+      "Mohamed Ayman portfolio",
+      "Full-Stack Developer Egypt",
+      "Frontend Developer Egypt",
+      "React Developer",
+      "Next.js Developer",
+      "Node.js Developer",
+      "TypeScript Developer",
+      "مطور ويب",
+      "مطور واجهات أمامية",
+      "مطور Full-Stack",
+    ],
 
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+    authors: [{ name: "Mohamed Ayman", url: SITE_URL }],
+    creator: "Mohamed Ayman",
+    publisher: "Mohamed Ayman",
+
+    robots: {
       index: true,
       follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
     },
-  },
 
-  alternates: {
-    canonical: SITE_URL,
-    languages: {
-      "en": `${SITE_URL}/en`,
-      "ar": `${SITE_URL}/ar`,
+    // Each locale is its own canonical page; hreflang links the two versions.
+    alternates: {
+      canonical: pageUrl,
+      languages: {
+        en: `${SITE_URL}/en`,
+        ar: `${SITE_URL}/ar`,
+        "x-default": `${SITE_URL}/en`,
+      },
     },
-  },
 
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    alternateLocale: "ar_EG",
-    url: SITE_URL,
-    siteName: "Mohamed Ayman — Portfolio",
-    title: "Mohamed Ayman — Full-Stack Developer (Frontend-focused)",
-    description:
-      "Frontend-focused Full-Stack Developer in Cairo, Egypt, working with React, Next.js, TypeScript, Node.js and MongoDB.",
-  },
+    openGraph: {
+      type: "website",
+      locale: isArabic ? "ar_EG" : "en_US",
+      alternateLocale: isArabic ? "en_US" : "ar_EG",
+      url: pageUrl,
+      siteName: t("site_name"),
+      title: t("title"),
+      description: t("og_description"),
+    },
 
-  twitter: {
-    card: "summary_large_image",
-    title: "Mohamed Ayman — Full-Stack Developer (Frontend-focused)",
-    description:
-      "Frontend-focused Full-Stack Developer in Cairo, Egypt. Open to full-time roles and freelance projects.",
-  },
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("og_description"),
+    },
 
-  verification: {
-    google: "googled867061e4a7d905b",
-  },
-
-  category: "technology",
-};
+    category: "technology",
+  };
+}
 
 /* ---------------- Locale Params ---------------- */
 export function generateStaticParams() {

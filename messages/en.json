@@ -1,4 +1,10 @@
 {
+  "meta": {
+    "title": "Mohamed Ayman — Full-Stack Developer (Frontend-focused)",
+    "description": "Portfolio of Mohamed Ayman, a frontend-focused Full-Stack Developer in Cairo, Egypt, working with React, Next.js, TypeScript, Node.js and MongoDB. Open to full-time roles and freelance projects.",
+    "og_description": "Frontend-focused Full-Stack Developer in Cairo, Egypt. Open to full-time roles and freelance projects.",
+    "site_name": "Mohamed Ayman — Portfolio"
+  },
   "nav": {
     "about": "About",
     "projects": "Projects",
