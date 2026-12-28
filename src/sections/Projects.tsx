@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -143,7 +144,13 @@ function ProjectCard({
         <div className="h-50 relative overflow-hidden shrink-0" style={{ background: gradient }}>
           <div className="absolute inset-0 flex items-center justify-center">
             {image ? (
-              <img src={image} alt={title} loading="lazy" className="w-full h-full object-cover object-top" />
+              <Image
+                src={image}
+                alt={title}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                className="object-cover object-top"
+              />
             ) : (
               <span className="text-6xl font-black opacity-10 select-none" style={{ color: "var(--text-primary)" }}>
                 {title.slice(0, 2).toUpperCase()}
