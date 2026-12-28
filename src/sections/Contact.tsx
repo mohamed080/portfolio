@@ -6,20 +6,13 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { contactSchema, HONEYPOT_FIELD, type ContactFormData } from "@/lib/contact-schema";
 import { Send, CheckCircle2, Mail, MapPin, Zap } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const schema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.email("Please enter a valid email address"),
-  subject: z.string().min(3, "Subject must be at least 3 characters"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
-});
-
-type FormData = z.infer<typeof schema>;
+type FormData = ContactFormData;
 
 function FloatingInput({
   id,
@@ -71,6 +64,8 @@ function FloatingInput({
           id={id}
           rows={5}
           style={baseStyle}
+          aria-invalid={!!error}
+          aria-describedby={error ? `${id}-error` : undefined}
           {...registration}
           onFocus={() => setFocused(true)}
           onBlur={(e) => {
@@ -88,6 +83,8 @@ function FloatingInput({
           id={id}
           type={id === "email" ? "email" : "text"}
           style={baseStyle}
+          aria-invalid={!!error}
+          aria-describedby={error ? `${id}-error` : undefined}
           {...registration}
           onFocus={() => setFocused(true)}
           onBlur={(e) => {
@@ -103,7 +100,7 @@ function FloatingInput({
       )}
       <label htmlFor={id} style={labelStyle}>{label}</label>
       {error && (
-        <p className="text-xs mt-1.5 ms-1" style={{ color: "rgb(239,68,68)" }}>{error}</p>
+        <p id={`${id}-error`} className="text-xs mt-1.5 ms-1" style={{ color: "rgb(239,68,68)" }}>{error}</p>
       )}
     </div>
   );
@@ -117,8 +114,14 @@ export default function Contact() {
   const [sendError, setSendError] = useState(false);
 
   const { register, handleSubmit, formState: { errors }, reset } = useForm<FormData>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(contactSchema),
   });
+  // Spam protection: hidden honeypot + time since the form appeared.
+  const [honeypot, setHoneypot] = useState("");
+  // Set on the first focus inside the form (an event, so no render-time impurity).
+  const [startedAt, setStartedAt] = useState(0);
+  // Schema errors are translation keys (contact.form.errors.*)
+  const errorText = (key?: string) => (key ? t(`form.errors.${key}`) : undefined);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -157,7 +160,7 @@ export default function Contact() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(_data),
+        body: JSON.stringify({ ..._data, [HONEYPOT_FIELD]: honeypot, startedAt }),
       });
       if (response.ok) {
         setSubmitted(true);
@@ -224,9 +227,9 @@ export default function Contact() {
           <div className="contact-info lg:col-span-2 space-y-8">
             <div className="space-y-4">
               {[
-                { icon: Mail, value: t("info.email"), label: "Email" },
-                { icon: MapPin, value: t("info.location"), label: "Location" },
-                { icon: Zap, value: t("info.availability"), label: "Status" },
+                { icon: Mail, value: t("info.email"), label: t("info.email_label") },
+                { icon: MapPin, value: t("info.location"), label: t("info.location_label") },
+                { icon: Zap, value: t("info.availability"), label: t("info.status_label") },
               ].map(({ icon: Icon, value, label }) => (
                 <div key={label} className="flex items-start gap-4">
                   <div
@@ -246,7 +249,7 @@ export default function Contact() {
             {/* Socials */}
             <div>
               <p className="text-xs font-semibold tracking-widest uppercase mb-4" style={{ color: "var(--text-muted)" }}>
-                Find me on
+                {t("social.find_me")}
               </p>
               <div className="flex gap-3">
                 {socials.map(({ icon: Icon, href, label }) => (
@@ -275,7 +278,7 @@ export default function Contact() {
                 style={{ background: "linear-gradient(180deg, var(--accent-violet), var(--accent-cyan))" }}
               />
               <p className="text-sm italic leading-relaxed ps-3" style={{ color: "var(--text-secondary)" }}>
-                &ldquo;The best code is the code that solves the problem simply and scales gracefully.&rdquo;
+                &ldquo;{t("quote")}&rdquo;
               </p>
             </div>
           </div>
@@ -298,11 +301,14 @@ export default function Contact() {
                 </h3>
                 <p style={{ color: "var(--text-secondary)" }}>{t("form.success_desc")}</p>
                 <button
-                  onClick={() => setSubmitted(false)}
+                  onClick={() => {
+                    setSubmitted(false);
+                    setStartedAt(0);
+                  }}
                   className="mt-2 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all hover:scale-105"
                   style={{ background: "rgba(139,92,246,0.15)", color: "var(--accent-violet)", border: "1px solid var(--border-color)" }}
                 >
-                  Send another
+                  {t("form.send_another")}
                 </button>
               </div>
             ) : (
@@ -310,31 +316,48 @@ export default function Contact() {
                 onSubmit={handleSubmit(onSubmit)}
                 className="glass rounded-2xl border p-8 space-y-5"
                 style={{ borderColor: "var(--border-color)" }}
+                noValidate
+                onFocusCapture={() => {
+                  if (!startedAt) setStartedAt(Date.now());
+                }}
               >
+                {/* Honeypot: hidden from people and screen readers; bots fill it */}
+                <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                  <label htmlFor={HONEYPOT_FIELD}>Website</label>
+                  <input
+                    id={HONEYPOT_FIELD}
+                    name={HONEYPOT_FIELD}
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
                 <div className="grid sm:grid-cols-2 gap-5">
                   <FloatingInput
                     id="name"
                     label={t("form.name")}
-                    error={errors.name?.message}
+                    error={errorText(errors.name?.message)}
                     registration={register("name")}
                   />
                   <FloatingInput
                     id="email"
                     label={t("form.email")}
-                    error={errors.email?.message}
+                    error={errorText(errors.email?.message)}
                     registration={register("email")}
                   />
                 </div>
                 <FloatingInput
                   id="subject"
                   label={t("form.subject")}
-                  error={errors.subject?.message}
+                  error={errorText(errors.subject?.message)}
                   registration={register("subject")}
                 />
                 <FloatingInput
                   id="message"
                   label={t("form.message")}
-                  error={errors.message?.message}
+                  error={errorText(errors.message?.message)}
                   multiline
                   registration={register("message")}
                 />
