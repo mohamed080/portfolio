@@ -56,7 +56,7 @@ export default function Hero() {
 
   // GSAP entrance animation
   useEffect(() => {
-    const tl = gsap.timeline({ delay: 0.1 });
+    const tl = gsap.timeline({ delay: 2.4 });
 
     tl.fromTo(greetingRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" })
       .fromTo(nameRef.current, { y: 40, skewY: 3 }, { y: 0, skewY: 0, duration: 0.9, ease: "power4.out" }, "-=0.3")
