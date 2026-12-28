@@ -541,5 +541,8 @@
   "footer": {
     "rights": "جميع الحقوق محفوظة.",
     "built_with": "مبني بـ Next.js و ❤️"
+  },
+  "loader": {
+    "loading": "جارٍ التحميل"
   }
 }

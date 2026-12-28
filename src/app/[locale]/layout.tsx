@@ -9,6 +9,7 @@ import "../globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import CustomCursor from "@/components/layout/CustomCursor";
+import PageLoader from "@/components/layout/PageLoader";
 import JsonLd from "@/components/seo/JsonLd";
 
 /* ---------------- Fonts (BEST WAY) ---------------- */
@@ -135,6 +136,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem>
           <NextIntlClientProvider messages={messages}>
             <JsonLd />
+            <PageLoader />
             <CustomCursor />
             <Header />
             <main id="main-content">{children}</main>
