@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Code2, Briefcase, Star } from "lucide-react";
+import { Code2, Users, Star, GitCommit } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 import Image from "next/image";
@@ -14,17 +14,17 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function About() {
   const t = useTranslations("about");
-  const tProjects = useTranslations("projects");
   const sectionRef = useRef<HTMLElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
-  // Only verifiable numbers. The project count is derived from the project list itself.
-  const projectCount = (tProjects.raw("items") as unknown[]).length;
+  const [shouldStartCounter, setShouldStartCounter] = useState(false);
+
   const stats = [
+    { value: t("stats.projects.value"), label: t("stats.projects.label"), icon: Code2 },
     { value: t("stats.years.value"), label: t("stats.years.label"), icon: Star },
-    { value: t("stats.companies.value"), label: t("stats.companies.label"), icon: Briefcase },
-    { value: String(projectCount), label: t("stats.projects.label"), icon: Code2 },
+    { value: t("stats.clients.value"), label: t("stats.clients.label"), icon: Users },
+    { value: t("stats.commits.value"), label: t("stats.commits.label"), icon: GitCommit },
   ];
 
   useEffect(() => {
@@ -62,6 +62,15 @@ export default function About() {
           },
         }
       );
+
+      ScrollTrigger.create({
+        trigger: statsRef.current,
+        start: "top 85%",
+        once: true,
+        onEnter: () => {
+          setShouldStartCounter(true);
+        },
+      });
 
       // Stats
       gsap.fromTo(
@@ -130,13 +139,14 @@ export default function About() {
             </p>
 
             {/* Stats grid */}
-            <div ref={statsRef} className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
+            <div ref={statsRef} className="grid grid-cols-2 gap-4 pt-4">
               {stats.map(({ value, label, icon }) => (
                  <StatCard
                   key={label}
                   value={value}
                   label={label}
                   icon={icon}
+                  shouldAnimate={shouldStartCounter}
                 />
               ))}
             </div>

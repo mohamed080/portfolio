@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
@@ -27,13 +27,17 @@ export default function Header() {
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
   const headerRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const progress = useScrollProgress();
 
-  useEffect(() => setMounted(true), []);
+  // true on the client, false during SSR: avoids a theme-icon hydration mismatch
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   /* HEADER ANIMATION */
   useEffect(() => {
@@ -150,7 +154,7 @@ useEffect(() => {
         ref={headerRef}
         className="fixed top-0 inset-x-0 z-1000 transition-all duration-500"
         style={{
-          background: scrolled ? "rgba(2, 8, 23, 0.85)" : "transparent",
+          background: scrolled ? "var(--header-bg)" : "transparent",
           backdropFilter: scrolled ? "blur(20px)" : "none",
           borderBottom: scrolled ? "1px solid var(--border-color)" : "none",
         }}
@@ -185,7 +189,7 @@ useEffect(() => {
               <button
                 key={item}
                 onClick={() => scrollTo(item)}
-                className="px-3 py-1.5 text-sm rounded-md transition-all duration-200 hover:bg-white/10 hover:text-white"
+                className="px-3 py-1.5 text-sm rounded-md transition-all duration-200 hover:bg-[var(--bg-glass)] hover:text-[var(--text-primary)]"
                 style={{ color: "var(--text-secondary)" }}
               >
                 {t(item)}
@@ -262,7 +266,7 @@ useEffect(() => {
                   className="w-1 h-1 rounded-full shrink-0 transition-colors duration-200"
                   style={{ background: "var(--accent-violet)" }}
                 />
-                <span className="group-hover:text-white transition-colors duration-200">
+                <span className="group-hover:text-[var(--text-primary)] transition-colors duration-200">
                   {t(item)}
                 </span>
               </button>
