@@ -1,10 +1,9 @@
 /**
- * JSON-LD Structured Data for SEO
+ * JSON-LD structured data (schema.org) for search engines.
  *
- * Injects schema.org markup into the page head.
- * This enables Google rich results such as:
- * - Knowledge Panel (Person schema)
- * - Site links (WebSite + SearchAction)
+ * Only facts that are true and visible on the page:
+ * - Person: who I am, where, what I work with, education, profiles
+ * - WebSite: the portfolio itself, in English and Arabic
  */
 
 const SITE_URL = "https://portfolio-ma-rouge.vercel.app";
@@ -18,7 +17,7 @@ const personSchema = {
   jobTitle: "Full-Stack Developer (Frontend-focused)",
   description:
     "Frontend-focused Full-Stack Developer in Cairo, Egypt, working with React, Next.js, TypeScript, Node.js and MongoDB.",
-  email: "mohayman080@gmail.com",
+  email: "mailto:mohayman080@gmail.com",
   nationality: "Egyptian",
   knowsAbout: [
     "React",
@@ -27,11 +26,22 @@ const personSchema = {
     "JavaScript",
     "Tailwind CSS",
     "Node.js",
+    "Express.js",
+    "MongoDB",
+    "REST APIs",
     "Frontend Development",
     "Full-Stack Development",
-    "UI/UX Design",
-    "REST APIs",
-    "Web Performance",
+  ],
+  knowsLanguage: ["ar", "en"],
+  alumniOf: [
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Mansoura University",
+    },
+    {
+      "@type": "EducationalOrganization",
+      name: "National Telecommunication Institute (NTI)",
+    },
   ],
   sameAs: [
     "https://github.com/mohamed080",
@@ -56,45 +66,6 @@ const websiteSchema = {
     name: "Mohamed Ayman",
   },
   inLanguage: ["en", "ar"],
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${SITE_URL}/en#projects`,
-    },
-    "query-input": "required name=search_term_string",
-  },
-};
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: `${SITE_URL}/en`,
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Projects",
-      item: `${SITE_URL}/en#projects`,
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Experience",
-      item: `${SITE_URL}/en#experience`,
-    },
-    {
-      "@type": "ListItem",
-      position: 4,
-      name: "Contact",
-      item: `${SITE_URL}/en#contact`,
-    },
-  ],
 };
 
 export default function JsonLd() {
@@ -107,10 +78,6 @@ export default function JsonLd() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
     </>
   );
