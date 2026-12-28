@@ -12,7 +12,9 @@
     "experience": "Experience",
     "contact": "Contact",
     "toggleTheme": "Toggle theme",
-    "switchLang": "AR"
+    "switchLang": "AR",
+    "switchLangLabel": "Switch to Arabic",
+    "toggleMenu": "Toggle menu"
   },
   "hero": {
     "greeting": "Hello, I'm",
