@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { gsap } from "gsap";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { ArrowDown, ChevronDown, Download, Sparkles } from "lucide-react";
 
 export default function Hero() {
@@ -19,6 +20,7 @@ export default function Hero() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [cvDropdownOpen, setCvDropdownOpen] = useState(false);
+  const reduceMotion = usePrefersReducedMotion();
   const cvDropdownRef = useRef<HTMLDivElement>(null);
 
   // Raw roles from translation
@@ -26,6 +28,9 @@ export default function Hero() {
 
   // Typewriter effect
   useEffect(() => {
+    // Reduced motion: no typing animation, the first role is shown as plain text.
+    if (reduceMotion) return;
+
     if (isPaused) {
       const pauseTimer = setTimeout(() => setIsPaused(false), 1600);
       return () => clearTimeout(pauseTimer);
@@ -52,7 +57,7 @@ export default function Hero() {
 
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [displayText, isDeleting, roleIndex, isPaused]);
+  }, [displayText, isDeleting, roleIndex, isPaused, reduceMotion]);
 
   // GSAP entrance animation
   useEffect(() => {
@@ -184,7 +189,7 @@ export default function Hero() {
               className="text-xl sm:text-2xl md:text-3xl font-light"
               style={{ color: "var(--accent-cyan)" }}
             >
-              {displayText}
+              {reduceMotion ? roles[0] : displayText}
               <span
                 className="inline-block w-0.5 h-[1em] ms-0.5 align-middle"
                 style={{
