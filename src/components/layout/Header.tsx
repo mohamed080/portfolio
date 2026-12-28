@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { useTheme } from "next-themes";
 import { Sun, Moon, Menu, X } from "lucide-react";
@@ -80,9 +80,10 @@ export default function Header() {
 
   const switchLocale = () => {
     const newLocale = locale === "en" ? "ar" : "en";
-    const segments = pathname.split("/");
-    segments[1] = newLocale;
-    router.push(segments.join("/") || "/");
+    // next-intl's router swaps the locale prefix for us (pathname has no locale).
+    // scroll: false keeps the visitor on the same section, since both
+    // languages render the same sections in the same order.
+    router.replace(pathname, { locale: newLocale, scroll: false });
   };
 
   const scrollTo = (id: string) => {
@@ -208,7 +209,8 @@ useEffect(() => {
                 borderColor: "var(--border-color)",
                 background: "var(--bg-glass)",
               }}
-              aria-label={t("switchLang")}
+              aria-label={t("switchLangLabel")}
+              lang={locale === "en" ? "ar" : "en"}
             >
               {t("switchLang")}
               <RiGlobalFill />
@@ -235,7 +237,9 @@ useEffect(() => {
               className="md:hidden w-9 h-9 flex items-center justify-center rounded-md"
               onClick={toggleMenu}
               style={{ color: "var(--text-secondary)" }}
-              aria-label="Toggle menu"
+              aria-label={t("toggleMenu")}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
             >
               {menuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -246,6 +250,7 @@ useEffect(() => {
         {menuOpen && (
           <div
             ref={menuRef}
+            id="mobile-menu"
             className="md:hidden border-t px-6 py-4 flex flex-col gap-1"
             style={{
               background: "var(--bg-secondary)",
@@ -256,7 +261,7 @@ useEffect(() => {
               <button
                 key={item}
                 onClick={() => scrollTo(item)}
-                className="mobile-nav-item text-left py-2.5 text-sm border-b last:border-0 transition-colors flex items-center gap-3 group"
+                className="mobile-nav-item text-start py-2.5 text-sm border-b last:border-0 transition-colors flex items-center gap-3 group"
                 style={{
                   color: "var(--text-secondary)",
                   borderColor: "var(--border-color)",

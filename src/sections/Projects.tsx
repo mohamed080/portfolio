@@ -343,7 +343,7 @@ export default function Projects() {
                 {isActive && (
                   <motion.span
                     layoutId="filter-indicator"
-                    className="absolute bottom-0 inset-s-1/2 -translate-x-1/2 w-4 h-0.5 rounded-full"
+                    className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-0.5 rounded-full"
                     style={{ background: "var(--accent-violet)" }}
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   />

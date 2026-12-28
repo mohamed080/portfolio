@@ -12,7 +12,9 @@
     "experience": "الخبرة",
     "contact": "التواصل",
     "toggleTheme": "تبديل المظهر",
-    "switchLang": "EN"
+    "switchLang": "EN",
+    "switchLangLabel": "التبديل إلى الإنجليزية",
+    "toggleMenu": "فتح أو إغلاق القائمة"
   },
   "hero": {
     "greeting": "مرحباً، أنا",

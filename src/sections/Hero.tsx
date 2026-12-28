@@ -177,7 +177,10 @@ export default function Hero() {
               className="w-6 h-0.5 shrink-0"
               style={{ background: "var(--accent-cyan)" }}
             />
+            {/* Screen readers and crawlers get the full role once, not the typing animation */}
+            <span className="sr-only">{roles[0]}</span>
             <span
+              aria-hidden="true"
               className="text-xl sm:text-2xl md:text-3xl font-light"
               style={{ color: "var(--accent-cyan)" }}
             >
@@ -294,8 +297,17 @@ export default function Hero() {
       {/* Scroll indicator */}
       <div
         ref={scrollRef}
-        className="absolute bottom-8 inset-s-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 cursor-pointer"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 cursor-pointer"
         onClick={scrollToAbout}
+        role="button"
+        tabIndex={0}
+        aria-label={t("scroll")}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            scrollToAbout();
+          }
+        }}
       >
         <span className="text-xs tracking-[0.2em] uppercase" style={{ color: "var(--text-muted)" }}>
           {t("scroll")}
