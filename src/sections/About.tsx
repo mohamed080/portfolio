@@ -171,7 +171,6 @@ export default function About() {
                   fill
                   sizes="(max-width: 640px) 288px, (max-width: 768px) 320px, 384px"
                   className="object-cover"
-                  priority
                 />
                 <div
                   className="absolute inset-0"
