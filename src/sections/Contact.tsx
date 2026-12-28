@@ -194,7 +194,7 @@ export default function Contact() {
         style={{ background: "linear-gradient(90deg, transparent, var(--accent-violet), var(--accent-cyan), transparent)" }}
       />
       <div
-        className="absolute end-0 bottom-0 w-96 h-96 rounded-full blur-[130px] opacity-10 pointer-events-none"
+        className="absolute inset-e-0 bottom-0 w-96 h-96 rounded-full blur-[130px] opacity-10 pointer-events-none"
         style={{ background: "var(--accent-violet)" }}
       />
 
@@ -233,7 +233,7 @@ export default function Contact() {
               ].map(({ icon: Icon, value, label }) => (
                 <div key={label} className="flex items-start gap-4">
                   <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
                     style={{ background: "rgba(139,92,246,0.12)", border: "1px solid var(--border-color)" }}
                   >
                     <Icon size={16} style={{ color: "var(--accent-violet)" }} />
@@ -274,7 +274,7 @@ export default function Contact() {
               style={{ borderColor: "var(--border-color)", background: "var(--bg-card)" }}
             >
               <div
-                className="absolute top-0 start-0 w-1 h-full"
+                className="absolute top-0 inset-s-0 w-1 h-full"
                 style={{ background: "linear-gradient(180deg, var(--accent-violet), var(--accent-cyan))" }}
               />
               <p className="text-sm italic leading-relaxed ps-3" style={{ color: "var(--text-secondary)" }}>
@@ -287,7 +287,7 @@ export default function Contact() {
           <div className="contact-form lg:col-span-3">
             {submitted ? (
               <div
-                className="glass rounded-2xl border p-12 flex flex-col items-center justify-center text-center gap-4 h-full min-h-[400px]"
+                className="glass rounded-2xl border p-12 flex flex-col items-center justify-center text-center gap-4 h-full min-h-100"
                 style={{ borderColor: "var(--border-color)" }}
               >
                 <div

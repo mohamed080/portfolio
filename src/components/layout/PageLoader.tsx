@@ -48,7 +48,7 @@ export default function PageLoader() {
   return (
     <div
       ref={loaderRef}
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden"
+      className="fixed inset-0 z-9999 flex flex-col items-center justify-center overflow-hidden"
       style={{ background: "var(--bg-secondary)" }}
     >
       {/* Background mesh */}
@@ -91,7 +91,7 @@ export default function PageLoader() {
 
         {/* Progress bar */}
         <div
-          className="w-64 h-[2px] rounded-full overflow-hidden"
+          className="w-64 h-0.5 rounded-full overflow-hidden"
           style={{ background: "var(--border-color)" }}
         >
           <div

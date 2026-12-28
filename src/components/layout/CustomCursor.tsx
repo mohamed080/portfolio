@@ -40,7 +40,7 @@ export default function CustomCursor() {
       {/* Outer ring */}
       <div
         ref={outerRef}
-        className="fixed top-0 left-0 pointer-events-none z-[99998]"
+        className="fixed top-0 left-0 pointer-events-none z-99998"
         style={{
           width: 40,
           height: 40,
@@ -55,7 +55,7 @@ export default function CustomCursor() {
       {/* Inner dot */}
       <div
         ref={innerRef}
-        className="fixed top-0 left-0 pointer-events-none z-[99999]"
+        className="fixed top-0 left-0 pointer-events-none z-99999"
         style={{
           width: 8,
           height: 8,

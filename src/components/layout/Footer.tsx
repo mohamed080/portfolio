@@ -1,9 +1,8 @@
-  import { useTranslations, useLocale } from "next-intl";
+  import { useTranslations } from "next-intl";
   import { FaGithub, FaLinkedin } from "react-icons/fa";
 
   export default function Footer() {
     const t = useTranslations("footer");
-    const locale = useLocale();
     const year = new Date().getFullYear();
 
     const socials = [

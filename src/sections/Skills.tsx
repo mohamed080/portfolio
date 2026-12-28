@@ -346,11 +346,11 @@ export default function Skills() {
     >
       {/* Background ambient orbs */}
       <div
-        className="absolute end-0 top-1/4 w-96 h-96 rounded-full blur-[140px] opacity-15 pointer-events-none"
+        className="absolute inset-e-0 top-1/4 w-96 h-96 rounded-full blur-[140px] opacity-15 pointer-events-none"
         style={{ background: "var(--accent-violet)" }}
       />
       <div
-        className="absolute start-0 bottom-1/4 w-96 h-96 rounded-full blur-[140px] opacity-10 pointer-events-none"
+        className="absolute inset-s-0 bottom-1/4 w-96 h-96 rounded-full blur-[140px] opacity-10 pointer-events-none"
         style={{ background: "var(--accent-cyan)" }}
       />
 
