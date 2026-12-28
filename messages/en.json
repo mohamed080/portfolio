@@ -515,6 +515,7 @@
     ],
     "education": {
       "title": "Education",
+      "view_certificate": "View certificate",
       "items": [
         {
           "id": "1",
@@ -525,8 +526,9 @@
         {
           "id": "2",
           "school": "National Telecommunication Institute (NTI)",
-          "degree": "Open-Source Applications Developer, 420-hour Full-Stack Web Development Program",
-          "period": "Apr 2026 — Jun 2026"
+          "degree": "Open-Source Applications Developer, 540-hour Full-Stack Web Development Program (Digital Egypt Youth)",
+          "period": "Apr 2026 — Jun 2026",
+          "certificateUrl": "/certificates/nti-certificate.pdf"
         }
       ]
     }

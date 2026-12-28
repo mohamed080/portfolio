@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { MapPin, Calendar, GraduationCap } from "lucide-react";
+import { MapPin, Calendar, GraduationCap, Award, ExternalLink } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,6 +23,8 @@ type EducationItem = {
   school: string;
   degree: string;
   period: string;
+  /** Optional link to a certificate (a file in /public or an external URL). */
+  certificateUrl?: string;
 };
 
 export default function Experience() {
@@ -239,9 +241,25 @@ export default function Experience() {
               >
                 <p className="font-bold" style={{ color: "var(--text-primary)" }}>{edu.school}</p>
                 <p className="text-sm mt-1" style={{ color: "var(--text-secondary)" }}>{edu.degree}</p>
-                <p className="flex items-center gap-1.5 text-xs mt-3" style={{ color: "var(--text-muted)" }}>
-                  <Calendar size={12} /> {edu.period}
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-3 mt-3">
+                  <p className="flex items-center gap-1.5 text-xs" style={{ color: "var(--text-muted)" }}>
+                    <Calendar size={12} /> {edu.period}
+                  </p>
+                  {edu.certificateUrl && (
+                    <a
+                      href={edu.certificateUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${t("education.view_certificate")}: ${edu.school}`}
+                      className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors hover:border-(--accent-violet)"
+                      style={{ color: "var(--accent-violet)", borderColor: "var(--border-color)" }}
+                    >
+                      <Award size={12} aria-hidden="true" />
+                      {t("education.view_certificate")}
+                      <ExternalLink size={11} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
               </div>
             ))}
           </div>
