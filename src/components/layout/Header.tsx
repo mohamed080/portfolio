@@ -190,7 +190,7 @@ useEffect(() => {
               <button
                 key={item}
                 onClick={() => scrollTo(item)}
-                className="px-3 py-1.5 text-sm rounded-md transition-all duration-200 hover:bg-[var(--bg-glass)] hover:text-[var(--text-primary)]"
+                className="px-3 py-1.5 text-sm rounded-md transition-all duration-200 hover:bg-(--bg-glass) hover:text-primary"
                 style={{ color: "var(--text-secondary)" }}
               >
                 {t(item)}
@@ -271,7 +271,7 @@ useEffect(() => {
                   className="w-1 h-1 rounded-full shrink-0 transition-colors duration-200"
                   style={{ background: "var(--accent-violet)" }}
                 />
-                <span className="group-hover:text-[var(--text-primary)] transition-colors duration-200">
+                <span className="group-hover:text-primary transition-colors duration-200">
                   {t(item)}
                 </span>
               </button>
