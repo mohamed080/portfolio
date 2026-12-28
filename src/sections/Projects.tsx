@@ -8,6 +8,7 @@ import { ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -58,10 +59,12 @@ function ProjectCard({
   const isPrivateRepo = repoUrl?.toLowerCase() === "private";
   const [isExpanded, setIsExpanded] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const reduceMotion = usePrefersReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
 
   // 3D tilt that follows the mouse (mouse devices only; touch never fires mousemove continuously)
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (reduceMotion) return; // no 3D tilt with "Reduce motion" on
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientY - rect.top) / rect.height - 0.5) * 12;
     const y = -((e.clientX - rect.left) / rect.width - 0.5) * 12;

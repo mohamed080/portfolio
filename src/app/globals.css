@@ -349,3 +349,18 @@ body {
 .custom-cursor-active * {
   cursor: none !important;
 }
+/* ─── Reduced motion (OS "Reduce motion" setting) ────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

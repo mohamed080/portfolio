@@ -9,6 +9,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 import Image from "next/image";
 import { StatCard } from "@/components/about/stat-card";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,6 +20,7 @@ export default function About() {
   const textRef = useRef<HTMLDivElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
   const [shouldStartCounter, setShouldStartCounter] = useState(false);
+  const reduceMotion = usePrefersReducedMotion();
 
   const stats = [
     { value: t("stats.projects.value"), label: t("stats.projects.label"), icon: Code2 },
@@ -146,7 +148,8 @@ export default function About() {
                   value={value}
                   label={label}
                   icon={icon}
-                  shouldAnimate={shouldStartCounter}
+                  // Reduced motion: show the final numbers, no count-up
+                  shouldAnimate={shouldStartCounter && !reduceMotion}
                 />
               ))}
             </div>
