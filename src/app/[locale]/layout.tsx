@@ -22,6 +22,7 @@ const arabic = Noto_Naskh_Arabic({
   subsets: ["arabic"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-arabic",
+  preload: false,
 });
 
 /* ---------------- Metadata ---------------- */
